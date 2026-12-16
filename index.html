@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Numbers in Mathematics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Typography & Theme Transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Shiny Blue Border Requirement for Answer Boxes, Name, and Date */
+    .shiny-blue-border {
+      border: 2.5px solid #0284c7 !important;
+      box-shadow:
+        0 0 0 2px rgba(56, 189, 248, 0.35),
+        0 0 14px rgba(14, 165, 233, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65) !important;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .shiny-blue-border:focus,
+    .shiny-blue-border:focus-within {
+      border-color: #38bdf8 !important;
+      box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.55),
+        0 0 20px rgba(2, 132, 199, 0.65),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8) !important;
+      outline: none;
+    }
+    .dark .shiny-blue-border {
+      border-color: #38bdf8 !important;
+      box-shadow:
+        0 0 0 2px rgba(56, 189, 248, 0.3),
+        0 0 16px rgba(56, 189, 248, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.15) !important;
+    }
+
+    /* Locked Answer State */
+    .locked-input {
+      opacity: 0.92;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+
+    /* Crossed out dropdown option style */
+    option.crossed-out-option {
+      text-decoration: line-through;
+      color: #94a3b8;
+      background-color: #f1f5f9;
+    }
+
+    /* Custom Scrollbar for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Puzzle Grid Styling */
+    .puzzle-piece {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .puzzle-piece:active {
+      cursor: grabbing;
+      transform: scale(1.03);
+      z-index: 20;
+    }
+
+    /* Coloring Book Canvas Viewport */
+    #coloringStageWrapper {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .color-btn-swatch {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+    .color-btn-swatch:hover {
+      transform: scale(1.12);
+    }
+    .color-btn-active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #0284c7, 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+    .dark .color-btn-active {
+      box-shadow: 0 0 0 3px #0f172a, 0 0 0 6px #38bdf8, 0 8px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Subtle Math/Science Grid Background Pattern */
+    .math-bg-pattern {
+      background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .dark .math-bg-pattern {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Print Styling: Start cleanly at the top of the page */
+    @media print {
+      @page {
+        margin: 0.5in;
+        size: auto;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #resultsSection {
+        display: block !important;
+        position: static !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 math-bg-pattern min-h-screen flex flex-col">
+
+  <!-- Toast / Non-Blocking Notification Banner -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 px-5 py-3.5 shadow-2xl border border-sky-400/50 flex items-center gap-3 transition-all duration-300">
+    <span id="toastIcon" class="text-xl">✨</span>
+    <p id="toastMessage" class="text-sm font-semibold leading-snug"></p>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border-2 border-sky-500 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center text-2xl">⚠️</div>
+        <h3 id="confirmModalTitle" class="text-xl font-bold text-slate-900 dark:text-white">Reset Coloring Canvas?</h3>
+      </div>
+      <p id="confirmModalText" class="text-slate-600 dark:text-slate-300 text-sm mb-6 leading-relaxed">
+        This will erase all your colors and return the illustration to its original black-and-white outline. Are you sure?
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2.5 rounded-xl font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirmAcceptBtn" type="button" class="px-5 py-2.5 rounded-xl font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-md transition">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header & Progress Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-lg shrink-0">
+            <!-- Math & Science Atom + Pi SVG Icon -->
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)" />
+            </svg>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              <span>🔬 Math &amp; Science Interactive Lab</span>
+              <span>•</span>
+              <span>CEFR A2</span>
+            </span>
+            <h1 class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">
+              Mr. Rocha’s English Class: Numbers in Mathematics
+            </h1>
+          </div>
+        </div>
+
+        <!-- Theme Toggle & Submit Action -->
+        <div class="flex items-center gap-2.5 ml-auto">
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Dark and Light Mode"
+            class="px-3.5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-amber-300 border border-slate-300 dark:border-slate-700 transition shadow-sm">
+            <span id="themeIcon" class="text-base">🌙</span>
+            <span id="themeLabel" class="hidden sm:inline">Dark Mode</span>
+          </button>
+
+          <button id="topSubmitBtn" type="button" onclick="submitWorksheet()"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md hover:shadow-lg transition transform active:scale-95">
+            <span>📊</span>
+            <span>Submit Worksheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+          <span id="progressStatusText">Overall Worksheet Progress: 0% (0 of 8 Activities Completed)</span>
+          <span id="progressPercentBadge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300 font-bold">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+          <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Section Navigation Pills -->
+      <nav aria-label="Worksheet Sections" class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-nav="0" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sky-600 text-white shadow-sm">
+          🏠 Intro
+        </button>
+        <button type="button" data-nav="1" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          1. Video 🎬
+        </button>
+        <button type="button" data-nav="2" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          2. Story 📖
+        </button>
+        <button type="button" data-nav="3" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          3. Dialogue 💬
+        </button>
+        <button type="button" data-nav="4" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          4. Listen &amp; Write 🎧
+        </button>
+        <button type="button" data-nav="5" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          5. 32-Piece Puzzle 🧩
+        </button>
+        <button type="button" data-nav="6" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          6. Diego Quiz 📝
+        </button>
+        <button type="button" data-nav="7" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          7. Unscramble 🔤
+        </button>
+        <button type="button" data-nav="8" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700">
+          8. Coloring Lab 🎨
+        </button>
+        <button type="button" data-nav="9" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200">
+          🏆 Results
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Student Identification Card (Always Visible at Top of Workspace, Hidden when Printing Results) -->
+  <section class="no-print max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-md border border-slate-200 dark:border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-end">
+        <div>
+          <label for="studentNameInput" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+            🧑‍🎓 Student Full Name <span class="text-sky-600 dark:text-sky-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="studentNameInput"
+            placeholder="Type your full name here..."
+            class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400"
+          />
+        </div>
+        <div>
+          <label for="worksheetDateInput" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+            📅 Date (Select from Dropdown Calendar) <span class="text-sky-600 dark:text-sky-400">*</span>
+          </label>
+          <input
+            type="date"
+            id="worksheetDateInput"
+            class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 0: INTRODUCTION (Image1 ONLY shown here)                    -->
+    <!-- =================================================================== -->
+    <section id="section-0" class="worksheet-section space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+            Welcome • Introduction
+          </span>
+          <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">
+            📐 Fractions • Decimals • Percentages • Symbols
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          Welcome to Mr. Rocha’s Math &amp; Science English Workshop!
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+          Hello, students! In science and mathematics, numbers tell important stories about our world. Today, you will practice reading, listening, writing, and speaking about <strong>fractions</strong> (<code class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200">1/2, 3/4</code>), <strong>decimals</strong> (<code class="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">0.5, 2.75</code>), <strong>percentages</strong> (<code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200">50%, 25%</code>), and <strong>mathematical symbols</strong> (<code class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900 text-amber-800 dark:text-amber-200">+, −, ×, ÷, &gt;, &lt;, =</code>) in English.
+        </p>
+
+        <!-- Image1 Container: Only shown in the introduction, fits completely and correctly -->
+        <div class="rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-sky-800 bg-slate-100 dark:bg-slate-800/80 p-3 flex flex-col items-center justify-center">
+          <img
+            id="introImage1"
+            src="Image1.png"
+            alt="Mr. Rocha's English Class: Numbers in Mathematics Banner"
+            class="w-full max-h-[440px] object-contain rounded-xl"
+            onerror="handleImageFallback(this, 'Image1')"
+          />
+        </div>
+
+        <!-- Quick Topic Reference Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-center">
+            <div class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">½ &amp; ¾</div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Fractions</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">one half, three quarters</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-center">
+            <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0.5 &amp; 2.75</div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Decimals</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">zero point five</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">50% &amp; 25%</div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Percentages</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">fifty percent</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-center">
+            <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">+ − × ÷ &gt; &lt;</div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Math Symbols</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">plus, minus, greater than</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex justify-end">
+        <button type="button" onclick="navigateSection(1)" class="px-6 py-3.5 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg flex items-center gap-2 transition transform active:scale-95">
+          <span>Start Activity 1</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 1: WATCH VIDEO & WRITE 3 SENTENCES                         -->
+    <!-- =================================================================== -->
+    <section id="section-1" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+            Activity 1 of 8 • Video &amp; Writing
+          </span>
+          <span id="act1StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          🎬 Watch the Video &amp; Tell Mr. Rocha About It
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Watch the video carefully. Then write <strong>3 complete sentences</strong> telling Mr. Rocha what the video is about.
+        </p>
+
+        <!-- Video1 Container: Full available width, fits completely and correctly -->
+        <div class="w-full rounded-2xl overflow-hidden bg-slate-950 border-2 border-indigo-300 dark:border-indigo-700 shadow-inner mb-6">
+          <video id="video1Player" controls playsinline preload="metadata" class="w-full max-h-[520px] object-contain block mx-auto">
+            <source src="Video1.mp4" type="video/mp4" />
+            <source src="Video1.webm" type="video/webm" />
+            <source src="Video1.ogg" type="video/ogg" />
+            Your browser does not support the HTML5 video tag. Please ensure Video1.mp4 is in the same folder.
+          </video>
+        </div>
+
+        <!-- Sample A2 Sentence -->
+        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 mb-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1">
+            💡 Sample Sentence (CEFR A2 Level):
+          </p>
+          <p class="text-sm sm:text-base italic font-medium text-slate-800 dark:text-slate-200">
+            "In the video, the teacher explains how to read fractions, decimals, and math symbols in English."
+          </p>
+        </div>
+
+        <!-- 3 Sentence Input Boxes -->
+        <div class="space-y-4" id="act1InputsContainer">
+          <div>
+            <label for="act1Sent1" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 1:</label>
+            <input type="text" id="act1Sent1" placeholder="Write your first sentence about the video..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act1Feedback1" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+          <div>
+            <label for="act1Sent2" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 2:</label>
+            <input type="text" id="act1Sent2" placeholder="Write your second sentence about the video..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act1Feedback2" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+          <div>
+            <label for="act1Sent3" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 3:</label>
+            <input type="text" id="act1Sent3" placeholder="Write your third sentence about the video..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act1Feedback3" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+        </div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct1Btn" type="button" onclick="checkActivity1()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act1ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(0)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(2)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 2</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 2: READ STORY, VIEW IMAGE2 & WRITE 3 SENTENCES             -->
+    <!-- =================================================================== -->
+    <section id="section-2" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">
+            Activity 2 of 8 • Reading &amp; Image Description
+          </span>
+          <span id="act2StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          📖 Read the Story &amp; Describe Image 2
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Read the short story below and examine the image. Tell Mr. Rocha what it is about by writing <strong>three sentences</strong> about the image.
+        </p>
+
+        <!-- Short Story Box -->
+        <article class="p-5 sm:p-6 rounded-2xl bg-amber-50/80 dark:bg-slate-800/90 border border-amber-200 dark:border-slate-700 mb-6">
+          <h3 class="text-lg font-bold text-amber-900 dark:text-amber-300 mb-2">🧪 Science Lab Measurements</h3>
+          <p class="text-slate-800 dark:text-slate-200 text-base leading-relaxed">
+            In Mr. Rocha’s science and math class, students measure water and temperature for an experiment. Sofia fills <strong>three quarters (3/4)</strong> of a glass beaker with cold water. Her partner, Leo, adds <strong>0.5 liters</strong> of warm water and checks the thermometer. Fifty percent (<strong>50%</strong>) of the class records the numbers on the board using plus (<strong>+</strong>) and equals (<strong>=</strong>) symbols. Everyone works together to explain their math results in English!
+          </p>
+        </article>
+
+        <!-- Image2 Container: Use all the space available -->
+        <div class="w-full rounded-2xl overflow-hidden border-2 border-teal-200 dark:border-teal-800 bg-slate-100 dark:bg-slate-800 mb-6 p-0">
+          <img
+            id="activity2Image"
+            src="Image2.png"
+            alt="Science and Mathematics Classroom Activity"
+            style="width: 100%; height: auto; max-height: none; display: block; object-fit: contain;"
+            class="w-full h-auto block"
+            onerror="handleImageFallback(this, 'Image2')"
+          />
+        </div>
+
+        <!-- Sample A2 Sentence -->
+        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 mb-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1">
+            💡 Sample Sentence (CEFR A2 Level):
+          </p>
+          <p class="text-sm sm:text-base italic font-medium text-slate-800 dark:text-slate-200">
+            "In the picture, the students are using fractions and math symbols to solve a science problem."
+          </p>
+        </div>
+
+        <!-- 3 Sentence Input Boxes -->
+        <div class="space-y-4">
+          <div>
+            <label for="act2Sent1" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 1 about the image:</label>
+            <input type="text" id="act2Sent1" placeholder="Write sentence 1 about the image..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act2Feedback1" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+          <div>
+            <label for="act2Sent2" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 2 about the image:</label>
+            <input type="text" id="act2Sent2" placeholder="Write sentence 2 about the image..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act2Feedback2" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+          <div>
+            <label for="act2Sent3" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Sentence 3 about the image:</label>
+            <input type="text" id="act2Sent3" placeholder="Write sentence 3 about the image..."
+              class="shiny-blue-border w-full rounded-2xl px-4 py-3 text-base bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <p id="act2Feedback3" class="hidden text-xs font-semibold mt-1"></p>
+          </div>
+        </div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct2Btn" type="button" onclick="checkActivity2()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act2ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(1)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(3)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 3</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 3: 16-LINE CEFR A2 CONVERSATION DROPDOWNS                  -->
+    <!-- =================================================================== -->
+    <section id="section-3" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">
+            Activity 3 of 8 • CEFR A2 Dialogue
+          </span>
+          <span id="act3StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          💬 Complete the Conversation (16 Lines)
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Person A and Person B are talking about how to say math symbols, decimals, percentages, and fractions from Mr. Rocha’s class. Select Person B’s matching reply from each dropdown. Used replies are automatically crossed out in other dropdowns!
+        </p>
+
+        <!-- Image3 Container: Fits completely and correctly -->
+        <div class="w-full rounded-2xl overflow-hidden border-2 border-purple-200 dark:border-purple-800 bg-slate-100 dark:bg-slate-800 p-2 mb-6">
+          <img
+            id="activity3Image"
+            src="Image3.png"
+            alt="Students Talking About Math in Mr. Rocha's Class"
+            class="w-full max-h-[380px] object-contain mx-auto rounded-xl"
+            onerror="handleImageFallback(this, 'Image3')"
+          />
+        </div>
+
+        <!-- 16-Line Dialogue Container (Rendered dynamically by JS) -->
+        <div id="dialogueContainer" class="space-y-4"></div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct3Btn" type="button" onclick="checkActivity3()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act3ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(2)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(4)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 4</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 4: LISTEN AND WRITE (AUDIO1 - AUDIO8 & IMAGE6)             -->
+    <!-- =================================================================== -->
+    <section id="section-4" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+            Activity 4 of 8 • Listening &amp; Dictation
+          </span>
+          <span id="act4StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          🎧 Listen and Write
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Play each audio track (<code class="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Audio1</code> to <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Audio8</code>) and write the exact sentence you hear in English words.
+        </p>
+
+        <!-- Image6 Container -->
+        <div class="w-full rounded-2xl overflow-hidden border-2 border-amber-200 dark:border-amber-800 bg-slate-100 dark:bg-slate-800 p-2 mb-6">
+          <img
+            id="activity4Image"
+            src="Image6.png"
+            alt="Listening and Writing Math Sentences"
+            class="w-full max-h-[360px] object-contain mx-auto rounded-xl"
+            onerror="handleImageFallback(this, 'Image6')"
+          />
+        </div>
+
+        <!-- 8 Audio + Input Items -->
+        <div id="dictationListContainer" class="space-y-5"></div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct4Btn" type="button" onclick="checkActivity4()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act4ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(3)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(5)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 5</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 5: 32-SQUARE PUZZLE (IMAGE5)                               -->
+    <!-- =================================================================== -->
+    <section id="section-5" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">
+            Activity 5 of 8 • 32-Square Visual Puzzle
+          </span>
+          <span id="act5StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          🧩 Reconstruct Image 5 (32-Piece Puzzle)
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Drag and drop (or tap two pieces to swap) the 32 unnumbered squares on the board to match the target image!
+        </p>
+
+        <!-- Puzzle Controls Bar: Timer, Moves, Do Again, Target Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center bg-slate-100 dark:bg-slate-800/90 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 mb-6">
+          <div class="flex items-center justify-around sm:justify-start gap-6">
+            <div class="bg-white dark:bg-slate-900 px-4 py-2.5 rounded-xl border border-sky-300 dark:border-sky-700 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">⏱️ Timer</div>
+              <div id="puzzleTimerDisplay" class="text-xl font-extrabold font-mono text-sky-600 dark:text-sky-400">00:00</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 px-4 py-2.5 rounded-xl border border-indigo-300 dark:border-indigo-700 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">🔄 Swaps</div>
+              <div id="puzzleMovesDisplay" class="text-xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0</div>
+            </div>
+            <button id="puzzleDoAgainBtn" type="button" onclick="resetAndShufflePuzzle()"
+              class="px-4 py-3 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-1.5">
+              <span>🔀</span>
+              <span>Do Again</span>
+            </button>
+          </div>
+
+          <!-- Target Image5 Reference -->
+          <div class="lg:col-span-2 flex items-center gap-4 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="w-32 sm:w-44 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 shrink-0 bg-slate-200 dark:bg-slate-800">
+              <img
+                id="puzzleTargetImgPreview"
+                src="Image5.png"
+                alt="Target Image 5"
+                class="w-full h-auto object-contain block"
+                onerror="handleImageFallback(this, 'Image5')"
+              />
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🎯 Target Image 5</span>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                Use this target image as your guide. Drag any square onto another square to swap their positions on the canvas grid.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8x4 = 32 Squares Interactive Canvas Board -->
+        <div class="w-full max-w-4xl mx-auto">
+          <div id="puzzleBoardContainer" class="shiny-blue-border relative w-full aspect-[2/1] bg-slate-200 dark:bg-slate-800 rounded-2xl overflow-hidden grid grid-cols-8 grid-rows-4 gap-[1px] p-[1px]">
+            <!-- 32 canvas tiles injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Check Puzzle Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct5Btn" type="button" onclick="checkActivity5()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Puzzle</span>
+          </button>
+          <div id="act5ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(4)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(6)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 6</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 6: DIEGO LEARNS MATH IN ENGLISH (AUDIO9, IMAGE5, MCQ)      -->
+    <!-- =================================================================== -->
+    <section id="section-6" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300">
+            Activity 6 of 8 • Listen, Read &amp; Multiple Choice
+          </span>
+          <span id="act6StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          🎧📖 Diego Learns Math in English
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Listen to <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Audio9</code>, read the story carefully, and select the correct answer for each question.
+        </p>
+
+        <!-- Audio9 Player + Speech Fallback -->
+        <div class="p-4 rounded-2xl bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800 mb-6 flex flex-col sm:flex-row items-center gap-4">
+          <div class="flex-1 w-full">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-cyan-800 dark:text-cyan-300 mb-1.5">
+              🔊 Audio 9: Story Narration
+            </label>
+            <audio id="audio9Player" controls class="w-full h-10">
+              <source src="Audio9.mp3" type="audio/mpeg" />
+              <source src="Audio9.wav" type="audio/wav" />
+              <source src="Audio9.ogg" type="audio/ogg" />
+            </audio>
+          </div>
+          <button type="button" onclick="speakDiegoStory()"
+            class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow transition flex items-center gap-1.5">
+            <span>🗣️</span>
+            <span>Read Aloud (Voice)</span>
+          </button>
+        </div>
+
+        <!-- Image5 Container: Fits completely and correctly -->
+        <div class="w-full rounded-2xl overflow-hidden border-2 border-cyan-200 dark:border-cyan-800 bg-slate-100 dark:bg-slate-800 p-2 mb-6">
+          <img
+            id="activity6Image"
+            src="Image5.png"
+            alt="Diego Learns Math in English"
+            class="w-full max-h-[380px] object-contain mx-auto rounded-xl"
+            onerror="handleImageFallback(this, 'Image5')"
+          />
+        </div>
+
+        <!-- Reading Passage -->
+        <article id="diegoPassageText" class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-3.5 text-slate-800 dark:text-slate-200 text-base leading-relaxed mb-8">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Diego Learns Math in English</h3>
+          <p>
+            Diego is a 12-year-old boy in grade 6. He likes mathematics, but sometimes he finds it difficult to explain numbers in English. Today, his teacher, Mr. Lopez, is teaching the class how to express fractions, decimals, percentages, and mathematical symbols.
+          </p>
+          <p>
+            First, Mr. Lopez writes <strong>1/2</strong> on the board. "This is one half," he explains. Then he writes <strong>3/4</strong>. Diego raises his hand and says, "Three quarters!" His teacher smiles.
+          </p>
+          <p>
+            Next, the class studies decimals. Mr. Lopez writes <strong>0.5</strong> and explains that it is "zero point five." Diego learns that 0.5 is equal to one half. He also discovers that <strong>2.75</strong> is read as "two point seven five."
+          </p>
+          <p>
+            After that, the students practice percentages. Mr. Lopez explains that <strong>50%</strong> means "fifty percent." He asks, "What is fifty percent of twenty?" Diego thinks carefully and answers, "Ten!" His answer is correct.
+          </p>
+          <p>
+            The class also practices mathematical symbols. Diego learns that <strong>+</strong> means plus, <strong>−</strong> means minus, <strong>×</strong> means multiplied by, and <strong>÷</strong> means divided by. He also learns that <strong>&gt;</strong> means greater than and <strong>&lt;</strong> means less than.
+          </p>
+          <p>
+            Finally, Mr. Lopez gives the students a challenge. He writes <strong>12 ÷ 3 = 4</strong> on the board. Diego reads, "Twelve divided by three equals four."
+          </p>
+          <p>
+            At the end of the lesson, Diego feels proud. He understands that mathematics is a language everyone can use. Now, he can explain many mathematical ideas in English!
+          </p>
+        </article>
+
+        <!-- Multiple-Choice Questions -->
+        <div id="diegoMcqContainer" class="space-y-5"></div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct6Btn" type="button" onclick="checkActivity6()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act6ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(5)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(7)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 7</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 7: 10 UNSCRAMBLE SENTENCES WITH AUDIO BUTTONS              -->
+    <!-- =================================================================== -->
+    <section id="section-7" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+            Activity 7 of 8 • Sentence Builder &amp; Audio
+          </span>
+          <span id="act7StatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Not Checked Yet
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          🔤 Build the 10 Math Sentences
+        </h2>
+        <p class="text-slate-700 dark:text-slate-300 text-base mb-5">
+          Click the <strong>Listen</strong> button to hear each sentence read aloud. Drag and drop (or tap) the shuffled words into the shiny blue answer box in the correct order.
+        </p>
+
+        <!-- 10 Unscramble Cards -->
+        <div id="unscrambleListContainer" class="space-y-6"></div>
+
+        <!-- Check Answers Button -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button id="checkAct7Btn" type="button" onclick="checkActivity7()"
+            class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition flex items-center gap-2">
+            <span>✅</span>
+            <span>Check Answers</span>
+          </button>
+          <div id="act7ResultBanner" class="hidden text-sm font-bold px-4 py-2 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(6)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="navigateSection(8)" class="px-6 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Next: Activity 8 (Coloring Lab)</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 8: INTERACTIVE MULTI-LAYER DIGITAL COLORING BOOK (IMAGE7)  -->
+    <!-- =================================================================== -->
+    <section id="section-8" class="worksheet-section hidden space-y-6">
+      <div id="coloringAppRoot" class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border-2 border-sky-200 dark:border-slate-700 overflow-hidden flex flex-col">
+
+        <!-- TOP TOOLBAR -->
+        <div class="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🎨</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold leading-tight">Activity 8: Math &amp; Science Digital Coloring Studio</h2>
+              <p id="coloringEncouragementMsg" class="text-xs text-sky-100 font-medium">Great job! Keep coloring!</p>
+            </div>
+          </div>
+
+          <!-- Illustration Selector (Loads Image7 by default + Teacher Built-ins) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="illustrationSelector" title="Select Coloring Illustration"
+              class="rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white/95 text-slate-900 border border-white/40 shadow-sm cursor-pointer">
+              <option value="Image7">📄 Image 7 (Class Sheet)</option>
+              <option value="builtin_lab">🔬 Math &amp; Science Lab</option>
+              <option value="builtin_fractions">🍕 Fraction &amp; Geometry Wheel</option>
+              <option value="builtin_rocket">🚀 Space Equation Rocket</option>
+            </select>
+
+            <!-- Undo / Redo -->
+            <button id="colorUndoBtn" type="button" title="Undo last action"
+              class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition disabled:opacity-40">
+              <span>↩️</span><span class="hidden sm:inline">Undo</span>
+            </button>
+            <button id="colorRedoBtn" type="button" title="Redo undone action"
+              class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition disabled:opacity-40">
+              <span>↪️</span><span class="hidden sm:inline">Redo</span>
+            </button>
+
+            <!-- Zoom Controls -->
+            <div class="flex items-center bg-white/15 rounded-xl p-0.5">
+              <button id="colorZoomOutBtn" type="button" title="Zoom Out" class="px-2.5 py-1 hover:bg-white/20 rounded-lg text-xs font-extrabold">➖</button>
+              <span id="colorZoomLabel" class="px-2 text-xs font-mono font-bold">100%</span>
+              <button id="colorZoomInBtn" type="button" title="Zoom In" class="px-2.5 py-1 hover:bg-white/20 rounded-lg text-xs font-extrabold">➕</button>
+              <button id="colorFitBtn" type="button" title="Fit to Screen" class="px-2.5 py-1 hover:bg-white/20 rounded-lg text-xs font-bold">Fit</button>
+            </div>
+
+            <!-- Save, Download, Fullscreen -->
+            <button id="colorSaveBtn" type="button" title="Save Coloring Progress"
+              class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center gap-1 shadow transition">
+              <span>💾</span><span class="hidden md:inline">Save</span>
+            </button>
+            <button id="colorDownloadBtn" type="button" title="Download Finished Coloring as PNG"
+              class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold flex items-center gap-1 shadow transition">
+              <span>⬇️</span><span class="hidden md:inline">PNG</span>
+            </button>
+            <button id="colorFullscreenBtn" type="button" title="Toggle Fullscreen Mode"
+              class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition">
+              <span>⛶</span><span class="hidden lg:inline">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN WORKSPACE: LEFT TOOLBAR + CENTER PROTECTED MULTI-LAYER CANVAS -->
+        <div class="flex flex-col md:flex-row flex-1 min-h-[480px]">
+
+          <!-- LEFT TOOLBAR: Tools & Brush Sizes -->
+          <aside class="bg-slate-100 dark:bg-slate-800/95 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 p-3 flex md:flex-col items-center justify-between md:justify-start gap-2.5 shrink-0">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:block">
+              Tools
+            </div>
+
+            <!-- Tool Buttons -->
+            <div class="flex md:flex-col gap-2">
+              <button type="button" data-tool="pencil" title="Pencil: Crisp strokes inside regions"
+                class="color-tool-btn active-tool px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-sky-600 text-white shadow-md transition">
+                <span class="text-xl">✏️</span>
+                <span>Pencil</span>
+              </button>
+
+              <button type="button" data-tool="brush" title="Brush: Smooth soft coloring inside regions"
+                class="color-tool-btn px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 transition">
+                <span class="text-xl">🖌️</span>
+                <span>Brush</span>
+              </button>
+
+              <button type="button" data-tool="fill" title="Fill Bucket: Tap inside any enclosed shape to fill"
+                class="color-tool-btn px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 transition">
+                <span class="text-xl">🪣</span>
+                <span>Fill</span>
+              </button>
+
+              <button type="button" data-tool="eraser" title="Eraser: Erases only your color (never black lines)"
+                class="color-tool-btn px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 transition">
+                <span class="text-xl">🧽</span>
+                <span>Eraser</span>
+              </button>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="md:mt-3 md:pt-3 md:border-t border-slate-300 dark:border-slate-700 flex md:flex-col items-center gap-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:block">
+                Size
+              </span>
+              <button type="button" data-size="small" title="Small / Thin Width"
+                class="color-size-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-1.5 w-16 sm:w-20">
+                <span class="w-2 h-2 rounded-full bg-current"></span>
+                <span>Small</span>
+              </button>
+              <button type="button" data-size="medium" title="Medium Width"
+                class="color-size-btn active-size px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white flex items-center justify-center gap-1.5 w-16 sm:w-20 shadow">
+                <span class="w-3.5 h-3.5 rounded-full bg-current"></span>
+                <span>Med</span>
+              </button>
+              <button type="button" data-size="large" title="Large / Thick Width"
+                class="color-size-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-1.5 w-16 sm:w-20">
+                <span class="w-5 h-5 rounded-full bg-current"></span>
+                <span>Large</span>
+              </button>
+            </div>
+
+            <!-- Active Tool Indicator Badge -->
+            <div class="hidden md:block mt-auto pt-3 text-center">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Selected</span>
+              <span id="activeToolReadout" class="text-xs font-extrabold text-sky-600 dark:text-sky-400">Pencil (Med)</span>
+            </div>
+          </aside>
+
+          <!-- CENTER: MULTI-LAYER PROTECTED COLORING VIEWPORT -->
+          <div id="coloringStageWrapper" class="relative flex-1 bg-slate-200/80 dark:bg-slate-950 overflow-auto flex items-center justify-center p-4">
+            <div id="coloringCanvasStack" class="relative bg-white shadow-2xl rounded-xl overflow-hidden border-2 border-slate-300 dark:border-slate-700 transition-transform duration-150" style="transform-origin: center center;">
+              <!-- Layer 1 (Bottom): Solid White Paper Base -->
+              <canvas id="paperBaseLayer" class="block w-full h-full"></canvas>
+              <!-- Layer 2 (Middle): Student Coloring Canvas (Region-Masked & Clipped) -->
+              <canvas id="studentColorLayer" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+              <!-- Layer 3 (Top, Locked & Pointer-Events None): Protected Black Outline Layer -->
+              <canvas id="protectedOutlineLayer" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM TOOLBAR: 10 CIRCULAR COLORS, CURRENT COLOR PREVIEW, CLEAR & RESET -->
+        <div class="bg-slate-100 dark:bg-slate-800/95 border-t border-slate-200 dark:border-slate-700 px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <!-- Current Color Indicator -->
+          <div class="flex items-center gap-3 bg-white dark:bg-slate-900 px-3.5 py-2 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-sm">
+            <div id="currentColorSwatch" class="w-8 h-8 rounded-full border-2 border-slate-400 shadow-inner" style="background-color: #ef4444;"></div>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Color</div>
+              <div id="currentColorName" class="text-xs font-extrabold text-slate-800 dark:text-white">Red</div>
+            </div>
+          </div>
+
+          <!-- 10 Circular Color Palette Buttons -->
+          <div id="colorPaletteContainer" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="group" aria-label="10 Coloring Colors">
+            <!-- Rendered by JS with exact 10 colors -->
+          </div>
+
+          <!-- Clear & Reset Actions -->
+          <div class="flex items-center gap-2 ml-auto sm:ml-0">
+            <button id="colorClearBtn" type="button" title="Clear student coloring (keeps outline)"
+              class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-white transition">
+              🧹 Clear
+            </button>
+            <button id="colorResetBtn" type="button" title="Reset illustration to original black-and-white"
+              class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-900/50 dark:hover:bg-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-800 transition">
+              🔄 Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation & Final Submit Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(7)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="submitWorksheet()" class="px-7 py-3.5 rounded-2xl font-extrabold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-xl flex items-center gap-2 transition transform active:scale-95">
+          <span>📊</span>
+          <span>Finish &amp; View Results Dashboard</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 9: RESULTS DASHBOARD, CHARTS, 8 RECOMMENDATIONS & PRINT     -->
+    <!-- =================================================================== -->
+    <section id="resultsSection" class="worksheet-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-emerald-400 dark:border-emerald-600">
+        <!-- Top Header & Print Button -->
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
+          <div>
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              Official Performance Report
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
+              Mr. Rocha’s English Class: Numbers in Mathematics
+            </h2>
+            <div class="mt-2 flex flex-wrap gap-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
+              <span>🧑‍🎓 Student: <strong id="reportStudentName" class="text-slate-900 dark:text-white">Student</strong></span>
+              <span>📅 Date: <strong id="reportDate" class="text-slate-900 dark:text-white">—</strong></span>
+            </div>
+          </div>
+
+          <div class="no-print flex items-center gap-3">
+            <button type="button" onclick="printWorksheetResults()"
+              class="px-5 py-3 rounded-2xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-lg flex items-center gap-2 transition">
+              <span>🖨️</span>
+              <span>Print Results</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Score Hero Banner -->
+        <div class="print-break-avoid grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-gradient-to-br from-sky-500 via-indigo-600 to-emerald-500 text-white rounded-3xl p-6 shadow-lg mb-8">
+          <div class="text-center md:text-left md:col-span-2 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-sky-100">Overall Worksheet Score</div>
+            <div id="overallScoreHeadline" class="text-4xl sm:text-5xl font-extrabold">0% (0 / 100 pts)</div>
+            <p id="overallFeedbackText" class="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+              Great effort! Review your colorful performance charts and personalized recommendations below.
+            </p>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-white/15 backdrop-blur-sm rounded-2xl p-4">
+            <canvas id="overallDonutChart" width="150" height="150"></canvas>
+            <span class="text-xs font-bold mt-2 text-white">Mastery Ring</span>
+          </div>
+        </div>
+
+        <!-- Colorful Charts & Bar Graphs Section -->
+        <div class="print-break-avoid grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- Colorful Vertical Bar Graph -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">📊 Activity Score Bar Graph (%)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Percentage achieved across all 8 interactive activities</p>
+            <div class="w-full overflow-x-auto">
+              <canvas id="activityBarChart" width="520" height="270" class="w-full h-auto"></canvas>
+            </div>
+          </div>
+
+          <!-- Colorful Horizontal Progress Breakdown -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">🌈 Skill Mastery Breakdown</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Detailed points earned per section</p>
+            <div id="horizontalBarsContainer" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- 8 Specific Tailored Recommendations -->
+        <div class="print-break-avoid bg-amber-50/70 dark:bg-slate-800/90 rounded-3xl p-6 border-2 border-amber-300 dark:border-amber-700">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">8 Personalized Recommendations from Mr. Rocha</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Tailored specifically to your answers and activity results</p>
+            </div>
+          </div>
+          <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="no-print flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateSection(8)" class="px-5 py-3 rounded-2xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white transition flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Back to Activities</span>
+        </button>
+        <button type="button" onclick="printWorksheetResults()" class="px-6 py-3 rounded-2xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center gap-2 transition">
+          <span>🖨️</span>
+          <span>Print Results</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================================
+       GLOBAL STATE & INITIALIZATION
+       ============================================================================ */
+    const state = {
+      currentSection: 0,
+      scores: {
+        1: { earned: 0, max: 12, checked: false, details: '' },
+        2: { earned: 0, max: 12, checked: false, details: '' },
+        3: { earned: 0, max: 16, checked: false, details: '' },
+        4: { earned: 0, max: 16, checked: false, details: '' },
+        5: { earned: 0, max: 10, checked: false, details: '' },
+        6: { earned: 0, max: 12, checked: false, details: '' },
+        7: { earned: 0, max: 12, checked: false, details: '' },
+        8: { earned: 0, max: 10, checked: false, details: '' }
+      },
+      puzzle: {
+        cols: 8,
+        rows: 4,
+        order: [], // array of 32 piece indices (0..31)
+        timerSeconds: 0,
+        timerInterval: null,
+        moves: 0,
+        selectedSlot: null,
+        sourceCanvas: null
+      },
+      unscramble: {
+        userBanks: [],
+        userAnswers: []
+      },
+      coloring: {
+        tool: 'pencil',
+        size: 'medium',
+        color: '#ef4444',
+        colorName: 'Red',
+        zoom: 1,
+        isDrawing: false,
+        activeRegionId: -1,
+        regionMap: null,
+        width: 800,
+        height: 560,
+        undoStack: [],
+        redoStack: [],
+        strokesCount: 0,
+        fillsCount: 0
+      }
+    };
+
+    /* Toast Notification Helper */
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    /* Non-Blocking Confirmation Modal Helper */
+    function openConfirmModal(title, text, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalText').textContent = text;
+      modal.classList.remove('hidden');
+
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      const acceptBtn = document.getElementById('confirmAcceptBtn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        cancelBtn.onclick = null;
+        acceptBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      acceptBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    /* Set Default Date to Today in Calendar Input */
+    function initDateInput() {
+      const dateInput = document.getElementById('worksheetDateInput');
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    /* ============================================================================
+       DARK / LIGHT MODE TOGGLE
+       ============================================================================ */
+    function initThemeToggle() {
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        icon.textContent = isDark ? '☀️' : '🌙';
+        label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        if (state.currentSection === 9) {
+          renderResultsCharts();
+        }
+      });
+    }
+
+    /* ============================================================================
+       NAVIGATION & PROGRESS BAR (Scrolls to top on every section transition)
+       ============================================================================ */
+    function navigateSection(index) {
+      state.currentSection = index;
+
+      // Hide all sections
+      document.querySelectorAll('.worksheet-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      // Show selected section
+      const target = index === 9
+        ? document.getElementById('resultsSection')
+        : document.getElementById(`section-${index}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Update active nav tab button styling
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const btnIdx = Number(btn.dataset.nav);
+        if (btnIdx === index) {
+          btn.className = 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sky-600 text-white shadow-sm';
+        } else if (btnIdx === 9) {
+          btn.className = 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200';
+        } else {
+          const isDone = state.scores[btnIdx]?.checked;
+          btn.className = isDone
+            ? 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+            : 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-700';
+        }
+      });
+
+      // Go to the top of the page when user advances or goes back
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.nav);
+        if (idx === 9) {
+          submitWorksheet();
+        } else {
+          navigateSection(idx);
+        }
+      });
+    });
+
+    function updateProgressBar() {
+      let completedCount = 0;
+      for (let i = 1; i <= 8; i++) {
+        if (state.scores[i].checked) completedCount++;
+      }
+      const pct = Math.round((completedCount / 8) * 100);
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('progressPercentBadge').textContent = `${pct}%`;
+      document.getElementById('progressStatusText').textContent =
+        `Overall Worksheet Progress: ${pct}% (${completedCount} of 8 Activities Completed)`;
+    }
+
+    /* ============================================================================
+       IMAGE EXTENSION FALLBACK HANDLER (Tries .png -> .jpg -> .jpeg -> .webp -> no-ext -> SVG)
+       ============================================================================ */
+    function handleImageFallback(imgEl, baseName) {
+      const tried = imgEl.dataset.tried || '';
+      if (!tried.includes('jpg')) {
+        imgEl.dataset.tried = tried + ' jpg';
+        imgEl.src = `${baseName}.jpg`;
+        return;
+      }
+      if (!tried.includes('jpeg')) {
+        imgEl.dataset.tried = tried + ' jpeg';
+        imgEl.src = `${baseName}.jpeg`;
+        return;
+      }
+      if (!tried.includes('webp')) {
+        imgEl.dataset.tried = tried + ' webp';
+        imgEl.src = `${baseName}.webp`;
+        return;
+      }
+      if (!tried.includes('raw')) {
+        imgEl.dataset.tried = tried + ' raw';
+        imgEl.src = `${baseName}`;
+        return;
+      }
+      // Crisp Math & Science SVG fallback if local file is missing in preview
+      const svgMap = {
+        Image1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="55%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="340" rx="24" fill="url(#g1)"/>
+          <circle cx="130" cy="170" r="85" fill="rgba(255,255,255,0.12)" stroke="#38bdf8" stroke-width="3"/>
+          <ellipse cx="130" cy="170" rx="75" ry="28" fill="none" stroke="#ffffff" stroke-width="2.5" transform="rotate(30 130 170)"/>
+          <ellipse cx="130" cy="170" rx="75" ry="28" fill="none" stroke="#ffffff" stroke-width="2.5" transform="rotate(-30 130 170)"/>
+          <circle cx="130" cy="170" r="12" fill="#fbbf24"/>
+          <text x="255" y="125" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="bold">Mr. Rocha’s English Class</text>
+          <text x="255" y="172" fill="#bae6fd" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Numbers in Mathematics &amp; Science</text>
+          <text x="255" y="225" fill="#fde68a" font-family="monospace" font-size="24" font-weight="bold">1/2 = 0.5 = 50%   |   3/4 = 0.75 = 75%   |   + − × ÷ &gt; &lt;</text>
+        </svg>`,
+        Image2: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320">
+          <rect width="900" height="320" rx="20" fill="#0f172a"/>
+          <rect x="30" y="30" width="840" height="260" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+          <rect x="80" y="90" width="110" height="160" rx="12" fill="none" stroke="#38bdf8" stroke-width="4"/>
+          <rect x="84" y="130" width="102" height="116" rx="8" fill="#0284c7" opacity="0.75"/>
+          <text x="135" y="195" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="26" font-weight="bold">3/4</text>
+          <rect x="240" y="110" width="110" height="140" rx="12" fill="none" stroke="#34d399" stroke-width="4"/>
+          <rect x="244" y="180" width="102" height="66" rx="8" fill="#10b981" opacity="0.75"/>
+          <text x="295" y="222" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="24" font-weight="bold">0.5 L</text>
+          <text x="410" y="130" fill="#f8fafc" font-family="Arial" font-size="28" font-weight="bold">Science Lab Measurements</text>
+          <text x="410" y="175" fill="#7dd3fc" font-family="Arial" font-size="21">• Three quarters (3/4) cold water</text>
+          <text x="410" y="212" fill="#6ee7b7" font-family="Arial" font-size="21">• Zero point five (0.5) warm water</text>
+          <text x="410" y="249" fill="#fcd34d" font-family="Arial" font-size="21">• 50% of students record results</text>
+        </svg>`,
+        Image3: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280">
+          <rect width="900" height="280" rx="20" fill="#312e81"/>
+          <circle cx="170" cy="120" r="45" fill="#38bdf8"/>
+          <rect x="115" y="175" width="110" height="80" rx="24" fill="#0284c7"/>
+          <text x="170" y="225" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="bold">Person A</text>
+          <circle cx="730" cy="120" r="45" fill="#34d399"/>
+          <rect x="675" y="175" width="110" height="80" rx="24" fill="#059669"/>
+          <text x="730" y="225" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="bold">Person B</text>
+          <rect x="260" y="55" width="380" height="75" rx="18" fill="#ffffff"/>
+          <text x="450" y="100" text-anchor="middle" fill="#1e1b4b" font-family="Arial" font-size="21" font-weight="bold">How do you say 3/4 and 0.5?</text>
+          <rect x="260" y="155" width="380" height="75" rx="18" fill="#e0f2fe"/>
+          <text x="450" y="200" text-anchor="middle" fill="#0369a1" font-family="Arial" font-size="21" font-weight="bold">Three quarters and zero point five!</text>
+        </svg>`,
+        Image6: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260">
+          <rect width="900" height="260" rx="20" fill="#78350f"/>
+          <text x="450" y="95" text-anchor="middle" fill="#fef3c7" font-family="Arial" font-size="32" font-weight="bold">🎧 Listen Carefully &amp; Write the Numbers</text>
+          <text x="450" y="150" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="26">1/2 of 10 = 5  •  3/4 of 20 = 15  •  2.5 + 1.5 = 4</text>
+          <text x="450" y="200" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="24">50% of 100 = 50  •  12 ÷ 3 = 4  •  10 &lt; 15 &lt; 20</text>
+        </svg>`,
+        Image5: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320">
+          <rect width="900" height="320" rx="20" fill="#064e3b"/>
+          <text x="450" y="90" text-anchor="middle" fill="#ecfdf5" font-family="Arial" font-size="32" font-weight="bold">Diego Learns Math in English</text>
+          <rect x="90" y="125" width="720" height="145" rx="16" fill="#065f46" stroke="#34d399" stroke-width="3"/>
+          <text x="450" y="178" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="26" font-weight="bold">1/2 = 0.5 ("zero point five")   |   3/4 ("three quarters")</text>
+          <text x="450" y="232" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="26" font-weight="bold">50% of 20 = 10   |   12 ÷ 3 = 4   |   &gt; greater than</text>
+        </svg>`
+      };
+      const rawSvg = svgMap[baseName] || svgMap.Image1;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(rawSvg);
+    }
+
+    /* ============================================================================
+       ACTIVITY 1 & ACTIVITY 2 CHECK LOGIC (Validates 3 sentences & locks inputs)
+       ============================================================================ */
+    const mathKeywords = [
+      'math', 'number', 'numbers', 'fraction', 'fractions', 'decimal', 'decimals',
+      'percent', 'percentage', 'percentages', 'symbol', 'symbols', 'half', 'quarter',
+      'quarters', 'plus', 'minus', 'equals', 'equal', 'divide', 'divided', 'multiply',
+      'greater', 'less', 'point', 'science', 'water', 'students', 'teacher', 'rocha',
+      'board', 'class', 'english', 'beaker', 'measure', 'zero', 'fifty', 'three'
+    ];
+
+    function evaluateSentence(text) {
+      const trimmed = text.trim();
+      const words = trimmed.split(/\s+/).filter(Boolean);
+      const hasMinWords = words.length >= 4;
+      const hasEndingPunct = /[.!?]$/.test(trimmed);
+      const lower = trimmed.toLowerCase();
+      const hasTopicWord = mathKeywords.some((kw) => lower.includes(kw));
+
+      if (!hasMinWords) {
+        return { valid: false, points: 0, msg: '❌ Too short. Please write a complete sentence (at least 4 words).' };
+      }
+      if (!hasTopicWord) {
+        return { valid: false, points: 2, msg: '⚠️ Good sentence structure, but try to include math/science vocabulary.' };
+      }
+      if (!hasEndingPunct) {
+        return { valid: true, points: 3, msg: '✅ Good sentence! (Tip: Remember to end with a period ".")' };
+      }
+      return { valid: true, points: 4, msg: '✅ Excellent complete sentence!' };
+    }
+
+    function checkActivity1() {
+      if (state.scores[1].checked) return;
+
+      const inputs = [
+        document.getElementById('act1Sent1'),
+        document.getElementById('act1Sent2'),
+        document.getElementById('act1Sent3')
+      ];
+      const feedbacks = [
+        document.getElementById('act1Feedback1'),
+        document.getElementById('act1Feedback2'),
+        document.getElementById('act1Feedback3')
+      ];
+
+      let totalEarned = 0;
+      inputs.forEach((inp, idx) => {
+        const res = evaluateSentence(inp.value);
+        totalEarned += res.points;
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+        inp.style.borderColor = res.valid ? '#10b981' : '#ef4444';
+
+        feedbacks[idx].textContent = res.msg;
+        feedbacks[idx].className = `text-xs font-bold mt-1 ${res.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+        feedbacks[idx].classList.remove('hidden');
+      });
+
+      state.scores[1].earned = totalEarned;
+      state.scores[1].checked = true;
+
+      const badge = document.getElementById('act1StatusBadge');
+      badge.textContent = `Score: ${totalEarned} / 12 pts (Locked)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act1ResultBanner');
+      banner.textContent = `Activity 1 Checked! You earned ${totalEarned} out of 12 points.`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct1Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 1 checked: ${totalEarned}/12 pts!`, '🎬');
+    }
+
+    function checkActivity2() {
+      if (state.scores[2].checked) return;
+
+      const inputs = [
+        document.getElementById('act2Sent1'),
+        document.getElementById('act2Sent2'),
+        document.getElementById('act2Sent3')
+      ];
+      const feedbacks = [
+        document.getElementById('act2Feedback1'),
+        document.getElementById('act2Feedback2'),
+        document.getElementById('act2Feedback3')
+      ];
+
+      let totalEarned = 0;
+      inputs.forEach((inp, idx) => {
+        const res = evaluateSentence(inp.value);
+        totalEarned += res.points;
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+        inp.style.borderColor = res.valid ? '#10b981' : '#ef4444';
+
+        feedbacks[idx].textContent = res.msg;
+        feedbacks[idx].className = `text-xs font-bold mt-1 ${res.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+        feedbacks[idx].classList.remove('hidden');
+      });
+
+      state.scores[2].earned = totalEarned;
+      state.scores[2].checked = true;
+
+      const badge = document.getElementById('act2StatusBadge');
+      badge.textContent = `Score: ${totalEarned} / 12 pts (Locked)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act2ResultBanner');
+      banner.textContent = `Activity 2 Checked! You earned ${totalEarned} out of 12 points.`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct2Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 2 checked: ${totalEarned}/12 pts!`, '📖');
+    }
+
+    /* ============================================================================
+       ACTIVITY 3: 16-LINE CEFR A2 CONVERSATION WITH CROSS-OUT DROPDOWNS
+       (Person B options are mixed up, unnumbered, and crossed out when selected)
+       ============================================================================ */
+    const dialoguePairs = [
+      {
+        id: 'b1',
+        personA: "Hi! Did you understand the fractions we learned in Mr. Rocha’s class today?",
+        personB: "Yes, I did! For example, 1/2 is 'one half' and 3/4 is 'three quarters'."
+      },
+      {
+        id: 'b2',
+        personA: "That’s right! How do we say the decimal 0.5 in English?",
+        personB: "We say 'zero point five', and it is equal to one half."
+      },
+      {
+        id: 'b3',
+        personA: "Great! What about a longer decimal like 2.75?",
+        personB: "Mr. Rocha told us to read each digit after the dot: 'two point seven five'."
+      },
+      {
+        id: 'b4',
+        personA: "Awesome. Now let’s practice percentages. What does 50% mean?",
+        personB: "50% means 'fifty percent', which is half of a whole number."
+      },
+      {
+        id: 'b5',
+        personA: "So if we have 100 science samples, how many is 25%?",
+        personB: "Twenty-five percent of one hundred is twenty-five samples!"
+      },
+      {
+        id: 'b6',
+        personA: "You are fast! Which math symbols do we use for adding and subtracting?",
+        personB: "We use '+' for 'plus' when we add, and '−' for 'minus' when we subtract."
+      },
+      {
+        id: 'b7',
+        personA: "And how do we read the division equation 12 ÷ 3 = 4 aloud?",
+        personB: "We say, 'Twelve divided by three equals four.'"
+      },
+      {
+        id: 'b8',
+        personA: "Last question! What is the difference between the symbols > and < ?",
+        personB: "The symbol '>' means 'greater than', and '<' means 'less than'. Thanks for practicing with me!"
+      }
+    ];
+
+    function initActivity3() {
+      const container = document.getElementById('dialogueContainer');
+      // Shuffle Person B's options deterministically or randomly (unnumbered!)
+      const shuffledOptions = [...dialoguePairs].sort(() => Math.random() - 0.5);
+
+      container.innerHTML = '';
+      dialoguePairs.forEach((pair, idx) => {
+        const lineNumA = idx * 2 + 1;
+        const lineNumB = idx * 2 + 2;
+
+        // Person A Bubble
+        const rowA = document.createElement('div');
+        rowA.className = 'flex items-start gap-3';
+        rowA.innerHTML = `
+          <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">
+            A
+          </div>
+          <div class="flex-1 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 rounded-2xl rounded-tl-none p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+              Line ${lineNumA} • Person A
+            </div>
+            <p class="text-slate-900 dark:text-white font-medium text-sm sm:text-base">${pair.personA}</p>
+          </div>
+        `;
+        container.appendChild(rowA);
+
+        // Person B Dropdown Bubble
+        const rowB = document.createElement('div');
+        rowB.className = 'flex items-start gap-3 pl-4 sm:pl-10';
+        const optionsHtml = shuffledOptions.map((opt) =>
+          `<option value="${opt.id}">${opt.personB}</option>`
+        ).join('');
+
+        rowB.innerHTML = `
+          <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">
+            B
+          </div>
+          <div class="flex-1 bg-emerald-50/70 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 rounded-2xl rounded-tl-none p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">
+              Line ${lineNumB} • Person B (Choose matching reply)
+            </div>
+            <select id="dialogueSelect_${idx}" data-expected="${pair.id}" onchange="syncDialogueDropdownCrossOuts()"
+              class="dialogue-select shiny-blue-border w-full rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+              <option value="">-- Select Person B's response --</option>
+              ${optionsHtml}
+            </select>
+            <p id="dialogueFeedback_${idx}" class="hidden text-xs font-bold mt-1.5"></p>
+          </div>
+        `;
+        container.appendChild(rowB);
+      });
+    }
+
+    /* Cross out in other dropdowns any reply already selected by the user */
+    function syncDialogueDropdownCrossOuts() {
+      const selects = Array.from(document.querySelectorAll('.dialogue-select'));
+      const chosenValues = new Set(
+        selects.map((s) => s.value).filter((v) => v !== '')
+      );
+
+      selects.forEach((sel) => {
+        const currentVal = sel.value;
+        Array.from(sel.options).forEach((opt) => {
+          if (!opt.value) return;
+          if (chosenValues.has(opt.value) && opt.value !== currentVal) {
+            opt.classList.add('crossed-out-option');
+            opt.disabled = true;
+            // Add visual strikethrough unicode overlay so native OS select menus also clearly show it crossed out
+            if (!opt.dataset.rawText) {
+              opt.dataset.rawText = opt.textContent;
+            }
+            opt.textContent = `✕ [Selected] ${opt.dataset.rawText}`;
+          } else {
+            opt.classList.remove('crossed-out-option');
+            opt.disabled = false;
+            if (opt.dataset.rawText) {
+              opt.textContent = opt.dataset.rawText;
+            }
+          }
+        });
+      });
+    }
+
+    function checkActivity3() {
+      if (state.scores[3].checked) return;
+
+      const selects = Array.from(document.querySelectorAll('.dialogue-select'));
+      let correctCount = 0;
+
+      selects.forEach((sel, idx) => {
+        const expected = sel.dataset.expected;
+        const isCorrect = sel.value === expected;
+        if (isCorrect) correctCount++;
+
+        sel.disabled = true;
+        sel.classList.add('locked-input');
+        sel.style.borderColor = isCorrect ? '#10b981' : '#ef4444';
+
+        const fb = document.getElementById(`dialogueFeedback_${idx}`);
+        const expectedObj = dialoguePairs.find((d) => d.id === expected);
+        if (isCorrect) {
+          fb.textContent = '✅ Correct response!';
+          fb.className = 'text-xs font-bold mt-1.5 text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = `❌ Incorrect. Correct reply: "${expectedObj.personB}"`;
+          fb.className = 'text-xs font-bold mt-1.5 text-rose-600 dark:text-rose-400';
+        }
+        fb.classList.remove('hidden');
+      });
+
+      const earned = correctCount * 2; // 8 * 2 = 16 pts
+      state.scores[3].earned = earned;
+      state.scores[3].checked = true;
+
+      const badge = document.getElementById('act3StatusBadge');
+      badge.textContent = `Score: ${earned} / 16 pts (${correctCount}/8 correct)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act3ResultBanner');
+      banner.textContent = `Activity 3 Checked! You got ${correctCount} out of 8 lines correct (${earned}/16 pts).`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct3Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 3 checked: ${correctCount}/8 lines correct!`, '💬');
+    }
+
+    /* ============================================================================
+       ACTIVITY 4: LISTEN AND WRITE (AUDIO1 - AUDIO8)
+       ============================================================================ */
+    const dictationItems = [
+      { num: 1, file: 'Audio1', answer: 'One half of ten is five.' },
+      { num: 2, file: 'Audio2', answer: 'Three quarters of twenty is fifteen.' },
+      { num: 3, file: 'Audio3', answer: 'Zero point five is equal to one half.' },
+      { num: 4, file: 'Audio4', answer: 'Two point five plus one point five equals four.' },
+      { num: 5, file: 'Audio5', answer: 'Fifty percent of one hundred is fifty.' },
+      { num: 6, file: 'Audio6', answer: 'Twenty-five percent of eighty is twenty.' },
+      { num: 7, file: 'Audio7', answer: 'Twelve divided by three equals four.' },
+      { num: 8, file: 'Audio8', answer: 'Fifteen is greater than ten, but fifteen is less than twenty.' }
+    ];
+
+    function initActivity4() {
+      const container = document.getElementById('dictationListContainer');
+      container.innerHTML = '';
+
+      dictationItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-base font-extrabold text-amber-700 dark:text-amber-300">
+              ${item.num}. Listen to ${item.file}:
+            </span>
+            <div class="flex items-center gap-2 flex-1 sm:flex-initial max-w-md w-full">
+              <audio controls preload="none" class="h-9 w-full">
+                <source src="${item.file}.mp3" type="audio/mpeg" />
+                <source src="${item.file}.wav" type="audio/wav" />
+                <source src="${item.file}.ogg" type="audio/ogg" />
+              </audio>
+              <button type="button" onclick="speakText('${item.answer.replace(/'/g, "\\'")}')" title="Play synthesized voice backup"
+                class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow transition">
+                🔊 Voice
+              </button>
+            </div>
+          </div>
+          <div>
+            <input type="text" id="dictInput_${item.num}" placeholder="${item.num}. Type the sentence you hear..."
+              class="shiny-blue-border w-full rounded-xl px-4 py-2.5 text-base font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-white" />
+            <p id="dictFeedback_${item.num}" class="hidden text-xs font-bold mt-1.5"></p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function normalizeDictation(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,!?;:]/g, '')
+        .replace(/-/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkActivity4() {
+      if (state.scores[4].checked) return;
+
+      let correctCount = 0;
+      dictationItems.forEach((item) => {
+        const inp = document.getElementById(`dictInput_${item.num}`);
+        const fb = document.getElementById(`dictFeedback_${item.num}`);
+        const userNorm = normalizeDictation(inp.value);
+        const targetNorm = normalizeDictation(item.answer);
+
+        const isCorrect = userNorm === targetNorm;
+        if (isCorrect) correctCount++;
+
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+        inp.style.borderColor = isCorrect ? '#10b981' : '#ef4444';
+
+        if (isCorrect) {
+          fb.textContent = '✅ Correct!';
+          fb.className = 'text-xs font-bold mt-1.5 text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = `❌ Incorrect. Answer Key: "${item.answer}"`;
+          fb.className = 'text-xs font-bold mt-1.5 text-rose-600 dark:text-rose-400';
+        }
+        fb.classList.remove('hidden');
+      });
+
+      const earned = correctCount * 2; // 8 * 2 = 16 pts
+      state.scores[4].earned = earned;
+      state.scores[4].checked = true;
+
+      const badge = document.getElementById('act4StatusBadge');
+      badge.textContent = `Score: ${earned} / 16 pts (${correctCount}/8 correct)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act4ResultBanner');
+      banner.textContent = `Activity 4 Checked! You wrote ${correctCount} out of 8 sentences accurately (${earned}/16 pts).`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct4Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 4 checked: ${correctCount}/8 sentences correct!`, '🎧');
+    }
+
+    /* ============================================================================
+       ACTIVITY 5: 32-SQUARE PUZZLE (IMAGE5, NO NUMBERS, TIMER, DO AGAIN BUTTON)
+       ============================================================================ */
+    function initActivity5() {
+      const candidates = ['Image5.png', 'Image5.jpg', 'Image5.jpeg', 'Image5.webp', 'Image5'];
+      let candidateIdx = 0;
+      const img = new Image();
+
+      const buildPuzzleFromSource = (drawCallback, aspectRatio = 2) => {
+        const offCanvas = document.createElement('canvas');
+        const targetW = 960;
+        const targetH = Math.max(320, Math.round(targetW / aspectRatio));
+        offCanvas.width = targetW;
+        offCanvas.height = targetH;
+        const ctx = offCanvas.getContext('2d');
+        drawCallback(ctx, targetW, targetH);
+        state.puzzle.sourceCanvas = offCanvas;
+
+        // Match puzzle board container aspect ratio to Image5's natural proportions
+        const boardEl = document.getElementById('puzzleBoardContainer');
+        if (boardEl) {
+          boardEl.style.aspectRatio = `${targetW} / ${targetH}`;
+        }
+
+        resetAndShufflePuzzle();
+      };
+
+      img.onload = () => {
+        const naturalRatio = img.naturalWidth && img.naturalHeight
+          ? img.naturalWidth / img.naturalHeight
+          : 2;
+        const targetPreviewEl = document.getElementById('puzzleTargetImgPreview');
+        if (targetPreviewEl) {
+          targetPreviewEl.src = img.src;
+        }
+        buildPuzzleFromSource((ctx, w, h) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+        }, naturalRatio);
+      };
+
+      img.onerror = () => {
+        candidateIdx++;
+        if (candidateIdx < candidates.length) {
+          img.src = candidates[candidateIdx];
+          return;
+        }
+        // Rich colorful Math & Science fallback graphic for 32-piece puzzle if no Image5.* exists
+        buildPuzzleFromSource((ctx, w, h) => {
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#0284c7');
+          grad.addColorStop(0.5, '#4f46e5');
+          grad.addColorStop(1, '#059669');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Decorative geometric circles & math badges
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          ctx.beginPath();
+          ctx.arc(165, h / 2, 125, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(165, h / 2, 68, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 36px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('1/2 = 50%', 165, h / 2 + 12);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 42px Arial';
+          ctx.textAlign = 'left';
+          ctx.fillText('Mr. Rocha’s Math & Science Lab', 320, h * 0.34);
+
+          ctx.fillStyle = '#bae6fd';
+          ctx.font = 'bold 32px monospace';
+          ctx.fillText('3/4 = 0.75   •   12 ÷ 3 = 4', 320, h * 0.52);
+
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 32px monospace';
+          ctx.fillText('2.5 + 1.5 = 4   •   15 > 10', 320, h * 0.68);
+        }, 2);
+      };
+
+      img.src = candidates[0];
+    }
+
+    function startPuzzleTimer() {
+      clearInterval(state.puzzle.timerInterval);
+      state.puzzle.timerSeconds = 0;
+      updatePuzzleTimerUI();
+      state.puzzle.timerInterval = setInterval(() => {
+        if (state.scores[5].checked) {
+          clearInterval(state.puzzle.timerInterval);
+          return;
+        }
+        state.puzzle.timerSeconds++;
+        updatePuzzleTimerUI();
+      }, 1000);
+    }
+
+    function updatePuzzleTimerUI() {
+      const mins = String(Math.floor(state.puzzle.timerSeconds / 60)).padStart(2, '0');
+      const secs = String(state.puzzle.timerSeconds % 60).padStart(2, '0');
+      document.getElementById('puzzleTimerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function resetAndShufflePuzzle() {
+      if (state.scores[5].checked) {
+        showToast('Activity 5 is already checked and locked.', '🔒');
+        return;
+      }
+      // 32 pieces: 0..31
+      const arr = Array.from({ length: 32 }, (_, i) => i);
+      // Fisher-Yates shuffle ensuring it isn't already solved
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      } while (arr.every((val, idx) => val === idx));
+
+      state.puzzle.order = arr;
+      state.puzzle.moves = 0;
+      state.puzzle.selectedSlot = null;
+      document.getElementById('puzzleMovesDisplay').textContent = '0';
+      startPuzzleTimer();
+      renderPuzzleBoard();
+    }
+
+    function renderPuzzleBoard() {
+      const board = document.getElementById('puzzleBoardContainer');
+      const src = state.puzzle.sourceCanvas;
+      if (!src) return;
+
+      const cols = 8;
+      const rows = 4;
+      const pieceW = src.width / cols;
+      const pieceH = src.height / rows;
+
+      board.innerHTML = '';
+      state.puzzle.order.forEach((pieceIndex, slotIndex) => {
+        const pieceCanvas = document.createElement('canvas');
+        pieceCanvas.width = pieceW;
+        pieceCanvas.height = pieceH;
+        pieceCanvas.draggable = !state.scores[5].checked;
+        pieceCanvas.dataset.slot = slotIndex;
+        pieceCanvas.className = 'puzzle-piece w-full h-full block bg-white';
+
+        if (state.puzzle.selectedSlot === slotIndex) {
+          pieceCanvas.style.outline = '3px solid #f59e0b';
+          pieceCanvas.style.zIndex = '15';
+        }
+
+        const srcCol = pieceIndex % cols;
+        const srcRow = Math.floor(pieceIndex / cols);
+        const pCtx = pieceCanvas.getContext('2d');
+        // Draw clean image slice with NO numbers
+        pCtx.drawImage(
+          src,
+          srcCol * pieceW,
+          srcRow * pieceH,
+          pieceW,
+          pieceH,
+          0,
+          0,
+          pieceW,
+          pieceH
+        );
+
+        // HTML5 Drag and Drop
+        pieceCanvas.addEventListener('dragstart', (e) => {
+          if (state.scores[5].checked) return;
+          e.dataTransfer.setData('text/plain', String(slotIndex));
+        });
+        pieceCanvas.addEventListener('dragover', (e) => {
+          e.preventDefault();
+        });
+        pieceCanvas.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (state.scores[5].checked) return;
+          const fromSlot = Number(e.dataTransfer.getData('text/plain'));
+          if (!Number.isNaN(fromSlot) && fromSlot !== slotIndex) {
+            swapPuzzleSlots(fromSlot, slotIndex);
+          }
+        });
+
+        // Tap/Click-to-Swap support for Mobile/Tablets
+        pieceCanvas.addEventListener('click', () => {
+          if (state.scores[5].checked) return;
+          if (state.puzzle.selectedSlot === null) {
+            state.puzzle.selectedSlot = slotIndex;
+            renderPuzzleBoard();
+          } else if (state.puzzle.selectedSlot === slotIndex) {
+            state.puzzle.selectedSlot = null;
+            renderPuzzleBoard();
+          } else {
+            const first = state.puzzle.selectedSlot;
+            state.puzzle.selectedSlot = null;
+            swapPuzzleSlots(first, slotIndex);
+          }
+        });
+
+        board.appendChild(pieceCanvas);
+      });
+    }
+
+    function swapPuzzleSlots(slotA, slotB) {
+      const temp = state.puzzle.order[slotA];
+      state.puzzle.order[slotA] = state.puzzle.order[slotB];
+      state.puzzle.order[slotB] = temp;
+      state.puzzle.moves++;
+      document.getElementById('puzzleMovesDisplay').textContent = String(state.puzzle.moves);
+      renderPuzzleBoard();
+    }
+
+    function checkActivity5() {
+      if (state.scores[5].checked) return;
+
+      clearInterval(state.puzzle.timerInterval);
+      let correctPieces = 0;
+      const pieces = document.querySelectorAll('#puzzleBoardContainer canvas');
+
+      state.puzzle.order.forEach((pieceIdx, slotIdx) => {
+        const isCorrect = pieceIdx === slotIdx;
+        if (isCorrect) correctPieces++;
+        if (pieces[slotIdx]) {
+          pieces[slotIdx].draggable = false;
+          pieces[slotIdx].style.outline = isCorrect ? '2px solid #10b981' : '2px solid #ef4444';
+        }
+      });
+
+      const earned = Math.round((correctPieces / 32) * 10);
+      state.scores[5].earned = earned;
+      state.scores[5].checked = true;
+
+      const badge = document.getElementById('act5StatusBadge');
+      badge.textContent = `Score: ${earned} / 10 pts (${correctPieces}/32 pieces)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act5ResultBanner');
+      banner.textContent = `Puzzle Checked! ${correctPieces} of 32 squares in the right place (${earned}/10 pts).`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const checkBtn = document.getElementById('checkAct5Btn');
+      checkBtn.disabled = true;
+      checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      const doAgainBtn = document.getElementById('puzzleDoAgainBtn');
+      doAgainBtn.disabled = true;
+      doAgainBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Puzzle checked: ${correctPieces}/32 pieces matched!`, '🧩');
+    }
+
+    /* ============================================================================
+       ACTIVITY 6: DIEGO LEARNS MATH IN ENGLISH (MULTIPLE CHOICE)
+       ============================================================================ */
+    const diegoQuestions = [
+      {
+        num: 1,
+        q: "1. Why does Diego sometimes find mathematics difficult?",
+        options: {
+          A: "He does not like numbers.",
+          B: "He cannot understand his teacher.",
+          C: "He finds it difficult to explain numbers in English.",
+          D: "He does not like studying English."
+        },
+        answer: "C"
+      },
+      {
+        num: 2,
+        q: "2. How do we read the fraction 3/4 in English?",
+        options: {
+          A: "Three quarters",
+          B: "Three halves",
+          C: "Three fourth numbers",
+          D: "Three point four"
+        },
+        answer: "A"
+      },
+      {
+        num: 3,
+        q: "3. Which fraction is equal to 0.5?",
+        options: {
+          A: "1/4",
+          B: "3/4",
+          C: "1/3",
+          D: "1/2"
+        },
+        answer: "D"
+      },
+      {
+        num: 4,
+        q: "4. What is 50% of twenty?",
+        options: {
+          A: "Five",
+          B: "Ten",
+          C: "Fifteen",
+          D: "Twenty"
+        },
+        answer: "B"
+      },
+      {
+        num: 5,
+        q: "5. Which mathematical symbol means \"greater than\"?",
+        options: {
+          A: "-",
+          B: "=",
+          C: ">",
+          D: "+"
+        },
+        answer: "C"
+      },
+      {
+        num: 6,
+        q: "6. Why does Diego feel proud at the end of the lesson?",
+        options: {
+          A: "He can explain mathematical ideas in English.",
+          B: "He finishes his homework early.",
+          C: "He gets a perfect score on a test.",
+          D: "He teaches mathematics to his classmates."
+        },
+        answer: "A"
+      }
+    ];
+
+    function initActivity6() {
+      const container = document.getElementById('diegoMcqContainer');
+      container.innerHTML = '';
+
+      diegoQuestions.forEach((item) => {
+        const card = document.createElement('div');
+        card.id = `diegoQCard_${item.num}`;
+        card.className = 'shiny-blue-border rounded-2xl p-5 bg-white dark:bg-slate-800/90 space-y-3';
+
+        const optionsHtml = Object.entries(item.options).map(([letter, text]) => `
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700/70 cursor-pointer transition">
+            <input type="radio" name="diegoQ_${item.num}" value="${letter}" class="w-4 h-4 text-sky-600 focus:ring-sky-500" />
+            <span class="font-bold text-sky-700 dark:text-sky-400">${letter})</span>
+            <span class="text-slate-800 dark:text-slate-200 text-sm sm:text-base font-medium">${text}</span>
+          </label>
+        `).join('');
+
+        card.innerHTML = `
+          <p class="font-bold text-slate-900 dark:text-white text-base">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+          <p id="diegoQFeedback_${item.num}" class="hidden text-xs font-bold pt-1"></p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function speakDiegoStory() {
+      const text = document.getElementById('diegoPassageText').innerText;
+      speakText(text);
+    }
+
+    function checkActivity6() {
+      if (state.scores[6].checked) return;
+
+      let correctCount = 0;
+      diegoQuestions.forEach((item) => {
+        const radios = document.querySelectorAll(`input[name="diegoQ_${item.num}"]`);
+        let chosen = '';
+        radios.forEach((r) => {
+          if (r.checked) chosen = r.value;
+          r.disabled = true;
+        });
+
+        const isCorrect = chosen === item.answer;
+        if (isCorrect) correctCount++;
+
+        const card = document.getElementById(`diegoQCard_${item.num}`);
+        card.classList.add('locked-input');
+        card.style.borderColor = isCorrect ? '#10b981' : '#ef4444';
+
+        const fb = document.getElementById(`diegoQFeedback_${item.num}`);
+        if (isCorrect) {
+          fb.textContent = `✅ Correct! (${item.answer})`;
+          fb.className = 'text-xs font-bold pt-1 text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = `❌ Incorrect. Correct answer: ${item.answer}) ${item.options[item.answer]}`;
+          fb.className = 'text-xs font-bold pt-1 text-rose-600 dark:text-rose-400';
+        }
+        fb.classList.remove('hidden');
+      });
+
+      const earned = correctCount * 2; // 6 * 2 = 12 pts
+      state.scores[6].earned = earned;
+      state.scores[6].checked = true;
+
+      const badge = document.getElementById('act6StatusBadge');
+      badge.textContent = `Score: ${earned} / 12 pts (${correctCount}/6 correct)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act6ResultBanner');
+      banner.textContent = `Activity 6 Checked! You answered ${correctCount} out of 6 questions correctly (${earned}/12 pts).`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct6Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 6 checked: ${correctCount}/6 correct!`, '📝');
+    }
+
+    /* ============================================================================
+       ACTIVITY 7: 10 UNSCRAMBLE SENTENCES WITH AUDIO BUTTONS
+       ============================================================================ */
+    const unscrambleSentences = [
+      "One half is equal to zero point five.",
+      "Three quarters of twelve is nine.",
+      "Fifty percent of sixty is thirty.",
+      "Ten plus five equals fifteen.",
+      "Twenty minus eight equals twelve.",
+      "Four multiplied by three equals twelve.",
+      "Eighteen divided by two equals nine.",
+      "Twenty-five is greater than fifteen.",
+      "Zero point two five is one quarter.",
+      "One hundred percent is the whole amount."
+    ];
+
+    function initActivity7() {
+      const container = document.getElementById('unscrambleListContainer');
+      container.innerHTML = '';
+
+      unscrambleSentences.forEach((sentence, idx) => {
+        const words = sentence.split(' ');
+        const shuffled = [...words];
+        do {
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+        } while (shuffled.join(' ') === sentence);
+
+        state.unscramble.userBanks[idx] = shuffled.map((w, wIdx) => ({ id: `${idx}_${wIdx}`, text: w }));
+        state.unscramble.userAnswers[idx] = [];
+
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-indigo-700 dark:text-indigo-300 text-base">Sentence ${idx + 1}:</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakText('${sentence.replace(/'/g, "\\'")}')"
+                class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow flex items-center gap-1.5 transition">
+                <span>🔊</span>
+                <span>Listen to Sentence</span>
+              </button>
+              <button type="button" onclick="resetUnscrambleRow(${idx})"
+                class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 text-xs font-bold transition">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Shiny Blue Drop Zone for Assembled Sentence -->
+          <div id="unscrambleTarget_${idx}" data-row="${idx}"
+            class="shiny-blue-border min-h-[54px] rounded-2xl p-2.5 bg-white dark:bg-slate-900 flex flex-wrap items-center gap-2">
+          </div>
+
+          <!-- Shuffled Word Bank -->
+          <div id="unscrambleBank_${idx}" data-row="${idx}"
+            class="min-h-[46px] rounded-xl p-2 bg-slate-200/70 dark:bg-slate-950/60 flex flex-wrap items-center gap-2">
+          </div>
+
+          <p id="unscrambleFeedback_${idx}" class="hidden text-xs font-bold"></p>
+        `;
+        container.appendChild(card);
+        renderUnscrambleRow(idx);
+      });
+    }
+
+    function renderUnscrambleRow(rowIdx) {
+      const targetEl = document.getElementById(`unscrambleTarget_${rowIdx}`);
+      const bankEl = document.getElementById(`unscrambleBank_${rowIdx}`);
+      const locked = state.scores[7].checked;
+
+      // Render Target Zone
+      targetEl.innerHTML = '';
+      if (state.unscramble.userAnswers[rowIdx].length === 0) {
+        const placeholder = document.createElement('span');
+        placeholder.className = 'text-xs text-slate-400 italic px-2';
+        placeholder.textContent = 'Drag or tap words below to build the sentence here...';
+        targetEl.appendChild(placeholder);
+      } else {
+        state.unscramble.userAnswers[rowIdx].forEach((wordObj, posIdx) => {
+          const chip = createWordChip(wordObj, rowIdx, 'answer', posIdx, locked);
+          targetEl.appendChild(chip);
+        });
+      }
+
+      // Allow dropping onto Target container
+      targetEl.ondragover = (e) => e.preventDefault();
+      targetEl.ondrop = (e) => {
+        e.preventDefault();
+        if (locked) return;
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain') || '{}');
+        if (payload.rowIdx === rowIdx && payload.zone === 'bank') {
+          moveWordToAnswer(rowIdx, payload.posIdx);
+        }
+      };
+
+      // Render Bank Zone
+      bankEl.innerHTML = '';
+      state.unscramble.userBanks[rowIdx].forEach((wordObj, posIdx) => {
+        const chip = createWordChip(wordObj, rowIdx, 'bank', posIdx, locked);
+        bankEl.appendChild(chip);
+      });
+    }
+
+    function createWordChip(wordObj, rowIdx, zone, posIdx, locked) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.draggable = !locked;
+      btn.textContent = wordObj.text;
+      btn.className = zone === 'answer'
+        ? 'px-3 py-1.5 rounded-xl text-sm font-bold bg-sky-600 text-white shadow-sm hover:bg-sky-700 transition cursor-grab'
+        : 'px-3 py-1.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 shadow-sm hover:border-sky-500 transition cursor-grab';
+
+      if (locked) {
+        btn.disabled = true;
+        btn.classList.add('cursor-not-allowed');
+      }
+
+      btn.addEventListener('dragstart', (e) => {
+        if (locked) return;
+        e.dataTransfer.setData('text/plain', JSON.stringify({ rowIdx, zone, posIdx }));
+      });
+
+      btn.addEventListener('click', () => {
+        if (locked) return;
+        if (zone === 'bank') {
+          moveWordToAnswer(rowIdx, posIdx);
+        } else {
+          moveWordToBank(rowIdx, posIdx);
+        }
+      });
+
+      return btn;
+    }
+
+    function moveWordToAnswer(rowIdx, bankPosIdx) {
+      const [item] = state.unscramble.userBanks[rowIdx].splice(bankPosIdx, 1);
+      if (item) {
+        state.unscramble.userAnswers[rowIdx].push(item);
+        renderUnscrambleRow(rowIdx);
+      }
+    }
+
+    function moveWordToBank(rowIdx, answerPosIdx) {
+      const [item] = state.unscramble.userAnswers[rowIdx].splice(answerPosIdx, 1);
+      if (item) {
+        state.unscramble.userBanks[rowIdx].push(item);
+        renderUnscrambleRow(rowIdx);
+      }
+    }
+
+    function resetUnscrambleRow(rowIdx) {
+      if (state.scores[7].checked) return;
+      state.unscramble.userBanks[rowIdx].push(...state.unscramble.userAnswers[rowIdx]);
+      state.unscramble.userAnswers[rowIdx] = [];
+      renderUnscrambleRow(rowIdx);
+    }
+
+    function checkActivity7() {
+      if (state.scores[7].checked) return;
+
+      let correctCount = 0;
+      unscrambleSentences.forEach((targetSentence, idx) => {
+        const built = state.unscramble.userAnswers[idx].map((w) => w.text).join(' ');
+        const isCorrect = built === targetSentence;
+        if (isCorrect) correctCount++;
+
+        const targetEl = document.getElementById(`unscrambleTarget_${idx}`);
+        targetEl.classList.add('locked-input');
+        targetEl.style.borderColor = isCorrect ? '#10b981' : '#ef4444';
+
+        const fb = document.getElementById(`unscrambleFeedback_${idx}`);
+        if (isCorrect) {
+          fb.textContent = '✅ Perfect sentence order!';
+          fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = `❌ Incorrect. Correct order: "${targetSentence}"`;
+          fb.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+        }
+        fb.classList.remove('hidden');
+      });
+
+      const earned = Math.round((correctCount / 10) * 12);
+      state.scores[7].earned = earned;
+      state.scores[7].checked = true;
+
+      unscrambleSentences.forEach((_, idx) => renderUnscrambleRow(idx));
+
+      const badge = document.getElementById('act7StatusBadge');
+      badge.textContent = `Score: ${earned} / 12 pts (${correctCount}/10 correct)`;
+      badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200';
+
+      const banner = document.getElementById('act7ResultBanner');
+      banner.textContent = `Activity 7 Checked! You unscrambled ${correctCount} out of 10 sentences (${earned}/12 pts).`;
+      banner.className = 'text-sm font-bold px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200';
+      banner.classList.remove('hidden');
+
+      const btn = document.getElementById('checkAct7Btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateProgressBar();
+      showToast(`Activity 7 checked: ${correctCount}/10 sentences built!`, '🔤');
+    }
+
+    /* Web Speech API Audio Helper */
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech audio is not supported on this browser.', '🔇');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* ============================================================================
+       ACTIVITY 8: PROFESSIONAL MULTI-LAYER DIGITAL COLORING BOOK (IMAGE7)
+       - Layer 1: White paper base
+       - Layer 2: Student coloring canvas (region-masked & clipped)
+       - Layer 3: Permanently locked black-outline layer on top
+       - Exact 10 colors, Pencil / Brush / Fill / Eraser, Sizes, Undo/Redo, Zoom,
+         Save, PNG Export, Fullscreen, Touch scrolling protection.
+       ============================================================================ */
+    const COLOR_PALETTE_10 = [
+      { name: 'Red', hex: '#ef4444' },
+      { name: 'Orange', hex: '#f97316' },
+      { name: 'Yellow', hex: '#facc15' },
+      { name: 'Green', hex: '#22c55e' },
+      { name: 'Light Blue', hex: '#38bdf8' },
+      { name: 'Dark Blue', hex: '#1d4ed8' },
+      { name: 'Purple', hex: '#9333ea' },
+      { name: 'Pink', hex: '#ec4899' },
+      { name: 'Brown', hex: '#92400e' },
+      { name: 'Black', hex: '#111827' }
+    ];
+
+    const ENCOURAGEMENTS = [
+      'Great job! Keep coloring!',
+      'Awesome color choice! Your math art looks fantastic!',
+      'Super neat coloring inside the lines!',
+      'Way to go! Science and art make a great team!',
+      'Keep going! You are creating a masterpiece!'
+    ];
+
+    function initActivity8ColoringBook() {
+      // Render the 10 circular color buttons
+      const paletteEl = document.getElementById('colorPaletteContainer');
+      paletteEl.innerHTML = '';
+      COLOR_PALETTE_10.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = c.name;
+        btn.ariaLabel = `Select ${c.name}`;
+        btn.style.backgroundColor = c.hex;
+        btn.className = `color-btn-swatch w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-white dark:border-slate-900 shadow-md cursor-pointer ${idx === 0 ? 'color-btn-active' : ''}`;
+        btn.addEventListener('click', () => {
+          state.coloring.color = c.hex;
+          state.coloring.colorName = c.name;
+          document.getElementById('currentColorSwatch').style.backgroundColor = c.hex;
+          document.getElementById('currentColorName').textContent = c.name;
+
+          document.querySelectorAll('.color-btn-swatch').forEach((b) => b.classList.remove('color-btn-active'));
+          btn.classList.add('color-btn-active');
+
+          // Switch back from eraser automatically when picking a color
+          if (state.coloring.tool === 'eraser') {
+            selectColoringTool('pencil');
+          }
+          rotateEncouragement();
+        });
+        paletteEl.appendChild(btn);
+      });
+
+      // Tool buttons
+      document.querySelectorAll('.color-tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectColoringTool(btn.dataset.tool);
+        });
+      });
+
+      // Size buttons
+      document.querySelectorAll('.color-size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectColoringSize(btn.dataset.size);
+        });
+      });
+
+      // Top toolbar actions
+      document.getElementById('colorUndoBtn').addEventListener('click', undoColoring);
+      document.getElementById('colorRedoBtn').addEventListener('click', redoColoring);
+      document.getElementById('colorZoomInBtn').addEventListener('click', () => setColoringZoom(state.coloring.zoom + 0.15));
+      document.getElementById('colorZoomOutBtn').addEventListener('click', () => setColoringZoom(state.coloring.zoom - 0.15));
+      document.getElementById('colorFitBtn').addEventListener('click', () => setColoringZoom(1));
+      document.getElementById('colorSaveBtn').addEventListener('click', saveColoringProgress);
+      document.getElementById('colorDownloadBtn').addEventListener('click', downloadColoringPNG);
+      document.getElementById('colorFullscreenBtn').addEventListener('click', toggleColoringFullscreen);
+
+      // Clear & Reset
+      document.getElementById('colorClearBtn').addEventListener('click', () => {
+        clearStudentColorLayer();
+        showToast('Student coloring cleared. Original outlines preserved!', '🧹');
+      });
+      document.getElementById('colorResetBtn').addEventListener('click', () => {
+        openConfirmModal(
+          'Reset Coloring Page?',
+          'This will erase all your coloring and restore the original black-and-white outline. Do you want to continue?',
+          () => {
+            clearStudentColorLayer();
+            state.coloring.undoStack = [];
+            state.coloring.redoStack = [];
+            pushColoringHistory();
+            showToast('Illustration reset to original black-and-white outline.', '🔄');
+          }
+        );
+      });
+
+      // Illustration dropdown selector
+      document.getElementById('illustrationSelector').addEventListener('change', (e) => {
+        loadColoringIllustration(e.target.value);
+      });
+
+      // Pointer drawing events on Layer 2 (Student Coloring Canvas)
+      const studentCanvas = document.getElementById('studentColorLayer');
+      studentCanvas.addEventListener('pointerdown', handleColorPointerDown);
+      studentCanvas.addEventListener('pointermove', handleColorPointerMove);
+      window.addEventListener('pointerup', handleColorPointerUp);
+
+      // Load Image7 initially
+      loadColoringIllustration('Image7');
+    }
+
+    function rotateEncouragement() {
+      const msg = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+      document.getElementById('coloringEncouragementMsg').textContent = msg;
+    }
+
+    function selectColoringTool(toolName) {
+      state.coloring.tool = toolName;
+      document.querySelectorAll('.color-tool-btn').forEach((btn) => {
+        if (btn.dataset.tool === toolName) {
+          btn.className = 'color-tool-btn active-tool px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-sky-600 text-white shadow-md transition';
+        } else {
+          btn.className = 'color-tool-btn px-3 py-2.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 w-16 sm:w-20 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 transition';
+        }
+      });
+      updateActiveToolReadout();
+    }
+
+    function selectColoringSize(sizeName) {
+      state.coloring.size = sizeName;
+      document.querySelectorAll('.color-size-btn').forEach((btn) => {
+        if (btn.dataset.size === sizeName) {
+          btn.className = 'color-size-btn active-size px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white flex items-center justify-center gap-1.5 w-16 sm:w-20 shadow';
+        } else {
+          btn.className = 'color-size-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-1.5 w-16 sm:w-20';
+        }
+      });
+      updateActiveToolReadout();
+    }
+
+    function updateActiveToolReadout() {
+      const toolLabel = state.coloring.tool.charAt(0).toUpperCase() + state.coloring.tool.slice(1);
+      const sizeLabel = state.coloring.size.charAt(0).toUpperCase() + state.coloring.size.slice(1);
+      document.getElementById('activeToolReadout').textContent = `${toolLabel} (${sizeLabel})`;
+    }
+
+    function setColoringZoom(newZoom) {
+      const clamped = Math.max(0.6, Math.min(2.2, Number(newZoom.toFixed(2))));
+      state.coloring.zoom = clamped;
+      document.getElementById('colorZoomLabel').textContent = `${Math.round(clamped * 100)}%`;
+      document.getElementById('coloringCanvasStack').style.transform = `scale(${clamped})`;
+    }
+
+    function toggleColoringFullscreen() {
+      const root = document.getElementById('coloringAppRoot');
+      if (!document.fullscreenElement) {
+        if (root.requestFullscreen) {
+          root.requestFullscreen().catch(() => {});
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* Generate High-Resolution Black-and-White Math & Science Line Art */
+    function renderBuiltinOutline(key, w, h) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Outer border frame
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      if (key === 'builtin_fractions') {
+        // Large Fraction & Geometry Circle Mandala
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = 210;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+          ctx.stroke();
+        }
+        // Corner Geometric Shapes
+        ctx.strokeRect(55, 55, 110, 110);
+        ctx.strokeRect(w - 165, 55, 110, 110);
+        ctx.beginPath();
+        ctx.moveTo(110, h - 165);
+        ctx.lineTo(175, h - 55);
+        ctx.lineTo(45, h - 55);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(w - 110, h - 110, 58, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (key === 'builtin_rocket') {
+        // Space Equation Rocket
+        const cx = w / 2;
+        // Rocket body
+        ctx.beginPath();
+        ctx.moveTo(cx, 65);
+        ctx.quadraticCurveTo(cx + 95, 180, cx + 75, 385);
+        ctx.lineTo(cx - 75, 385);
+        ctx.quadraticCurveTo(cx - 95, 180, cx, 65);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Nose cone line
+        ctx.beginPath();
+        ctx.moveTo(cx - 58, 155);
+        ctx.lineTo(cx + 58, 155);
+        ctx.stroke();
+
+        // Porthole windows
+        ctx.beginPath();
+        ctx.arc(cx, 225, 36, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, 315, 28, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Left & Right Fins
+        ctx.beginPath();
+        ctx.moveTo(cx - 75, 300);
+        ctx.lineTo(cx - 145, 415);
+        ctx.lineTo(cx - 75, 385);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cx + 75, 300);
+        ctx.lineTo(cx + 145, 415);
+        ctx.lineTo(cx + 75, 385);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Flame
+        ctx.beginPath();
+        ctx.moveTo(cx - 45, 385);
+        ctx.lineTo(cx, 485);
+        ctx.lineTo(cx + 45, 385);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Planets
+        ctx.beginPath();
+        ctx.arc(150, 150, 52, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(w - 150, 175, 45, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // Default Math & Science Lab (Beakers, Atom, Fractions & Geometric Solids)
+        // Left Erlenmeyer Flask
+        ctx.beginPath();
+        ctx.moveTo(155, 110);
+        ctx.lineTo(205, 110);
+        ctx.lineTo(205, 185);
+        ctx.lineTo(275, 345);
+        ctx.lineTo(85, 345);
+        ctx.lineTo(155, 185);
+        ctx.closePath();
+        ctx.stroke();
+        // Liquid line inside flask
+        ctx.beginPath();
+        ctx.moveTo(118, 270);
+        ctx.lineTo(242, 270);
+        ctx.stroke();
+
+        // Center Atom Emblem
+        const cx = 420;
+        const cy = 225;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 125, 48, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 125, 48, Math.PI / 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 125, 48, -Math.PI / 3, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Right Fraction Pie Chart
+        const px = 655;
+        const py = 225;
+        const pr = 95;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px - pr, py);
+        ctx.lineTo(px + pr, py);
+        ctx.moveTo(px, py - pr);
+        ctx.lineTo(px, py + pr);
+        ctx.stroke();
+
+        // Bottom Math Symbol Blocks (+, -, x, ÷)
+        const boxY = 395;
+        const boxW = 140;
+        const boxH = 105;
+        for (let i = 0; i < 4; i++) {
+          const bx = 75 + i * 170;
+          ctx.strokeRect(bx, boxY, boxW, boxH);
+        }
+        // Plus sign shape
+        ctx.strokeRect(135, boxY + 20, 20, 65);
+        ctx.strokeRect(112, boxY + 42, 66, 20);
+        // Minus sign shape
+        ctx.strokeRect(282, boxY + 42, 66, 20);
+        // Equals sign shape
+        ctx.strokeRect(452, boxY + 30, 66, 16);
+        ctx.strokeRect(452, boxY + 58, 66, 16);
+        // Circle & Triangle symbol in 4th box
+        ctx.beginPath();
+        ctx.arc(655, boxY + 52, 30, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      return c;
+    }
+
+    /* Load Image7 (with fallback to built-in high-res science/math coloring line art) */
+    function loadColoringIllustration(sourceKey) {
+      const w = state.coloring.width;
+      const h = state.coloring.height;
+
+      const setupLayersFromSourceCanvas = (srcCanvas) => {
+        const paperCanvas = document.getElementById('paperBaseLayer');
+        const studentCanvas = document.getElementById('studentColorLayer');
+        const outlineCanvas = document.getElementById('protectedOutlineLayer');
+        const stack = document.getElementById('coloringCanvasStack');
+
+        [paperCanvas, studentCanvas, outlineCanvas].forEach((cvs) => {
+          cvs.width = w;
+          cvs.height = h;
+        });
+        stack.style.width = `${w}px`;
+        stack.style.height = `${h}px`;
+        stack.style.maxWidth = '100%';
+        stack.style.aspectRatio = `${w} / ${h}`;
+
+        // Layer 1: Pure White Paper Background
+        const paperCtx = paperCanvas.getContext('2d');
+        paperCtx.fillStyle = '#ffffff';
+        paperCtx.fillRect(0, 0, w, h);
+
+        // Layer 2: Clear Student Coloring Layer
+        const studentCtx = studentCanvas.getContext('2d');
+        studentCtx.clearRect(0, 0, w, h);
+
+        // Layer 3: Extract Protected Crisp Black Outlines (White -> Transparent)
+        const srcCtx = srcCanvas.getContext('2d');
+        const imgData = srcCtx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const outCtx = outlineCanvas.getContext('2d');
+        const outImg = outCtx.createImageData(w, h);
+        const outData = outImg.data;
+
+        // Binary wall mask for region segmentation (1 = black outline wall, 0 = white fillable interior)
+        const wallMask = new Uint8Array(w * h);
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const pIdx = i >> 2;
+
+          if (lum < 185) {
+            // Crisp black protected outline pixel
+            outData[i] = 15;
+            outData[i + 1] = 23;
+            outData[i + 2] = 42;
+            outData[i + 3] = 255;
+            wallMask[pIdx] = 1;
+          } else {
+            // Transparent pixel so student coloring underneath shines through cleanly
+            outData[i] = 0;
+            outData[i + 1] = 0;
+            outData[i + 2] = 0;
+            outData[i + 3] = 0;
+            wallMask[pIdx] = 0;
+          }
+        }
+
+        outCtx.putImageData(outImg, 0, 0);
+
+        // Compute enclosed region segmentation map (Int32Array of region IDs)
+        state.coloring.regionMap = buildRegionSegmentationMap(wallMask, w, h);
+
+        // Reset Undo/Redo history and save initial blank state
+        state.coloring.undoStack = [];
+        state.coloring.redoStack = [];
+        pushColoringHistory();
+      };
+
+      if (sourceKey === 'Image7') {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        let tried = '';
+        img.onload = () => {
+          const temp = document.createElement('canvas');
+          temp.width = w;
+          temp.height = h;
+          const tCtx = temp.getContext('2d');
+          tCtx.fillStyle = '#ffffff';
+          tCtx.fillRect(0, 0, w, h);
+          // Maintain aspect ratio centered
+          const scale = Math.min(w / img.width, h / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          tCtx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+          setupLayersFromSourceCanvas(temp);
+        };
+        img.onerror = () => {
+          if (!tried.includes('jpg')) {
+            tried += ' jpg';
+            img.src = 'Image7.jpg';
+            return;
+          }
+          if (!tried.includes('jpeg')) {
+            tried += ' jpeg';
+            img.src = 'Image7.jpeg';
+            return;
+          }
+          // Fallback to crisp built-in Math & Science outline
+          setupLayersFromSourceCanvas(renderBuiltinOutline('builtin_lab', w, h));
+        };
+        img.src = 'Image7.png';
+      } else {
+        setupLayersFromSourceCanvas(renderBuiltinOutline(sourceKey, w, h));
+      }
+    }
+
+    /* Connected-Component Labeling to Segment Every Enclosed Coloring Region */
+    function buildRegionSegmentationMap(wallMask, w, h) {
+      const regionMap = new Int32Array(w * h);
+      regionMap.fill(-1);
+      let nextRegionId = 1;
+      const queue = new Int32Array(w * h);
+
+      for (let i = 0; i < w * h; i++) {
+        if (wallMask[i] === 0 && regionMap[i] === -1) {
+          const id = nextRegionId++;
+          let head = 0;
+          let tail = 0;
+          queue[tail++] = i;
+          regionMap[i] = id;
+
+          while (head < tail) {
+            const curr = queue[head++];
+            const x = curr % w;
+            const y = (curr - x) / w;
+
+            if (x > 0) {
+              const left = curr - 1;
+              if (wallMask[left] === 0 && regionMap[left] === -1) {
+                regionMap[left] = id;
+                queue[tail++] = left;
+              }
+            }
+            if (x < w - 1) {
+              const right = curr + 1;
+              if (wallMask[right] === 0 && regionMap[right] === -1) {
+                regionMap[right] = id;
+                queue[tail++] = right;
+              }
+            }
+            if (y > 0) {
+              const up = curr - w;
+              if (wallMask[up] === 0 && regionMap[up] === -1) {
+                regionMap[up] = id;
+                queue[tail++] = up;
+              }
+            }
+            if (y < h - 1) {
+              const down = curr + w;
+              if (wallMask[down] === 0 && regionMap[down] === -1) {
+                regionMap[down] = id;
+                queue[tail++] = down;
+              }
+            }
+          }
+        }
+      }
+      return regionMap;
+    }
+
+    function getCanvasCoords(e) {
+      const canvas = document.getElementById('studentColorLayer');
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: Math.floor((e.clientX - rect.left) * scaleX),
+        y: Math.floor((e.clientY - rect.top) * scaleY)
+      };
+    }
+
+    /* Find Nearest Non-Wall Region ID Around Clicked Coordinate */
+    function findRegionAtPoint(x, y) {
+      const { width: w, height: h, regionMap } = state.coloring;
+      if (!regionMap) return -1;
+      const clampX = Math.max(0, Math.min(w - 1, x));
+      const clampY = Math.max(0, Math.min(h - 1, y));
+      const direct = regionMap[clampY * w + clampX];
+      if (direct > 0) return direct;
+
+      // Search small 5px radius if user clicked right on the border edge
+      for (let r = 1; r <= 5; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            const nx = clampX + dx;
+            const ny = clampY + dy;
+            if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+              const id = regionMap[ny * w + nx];
+              if (id > 0) return id;
+            }
+          }
+        }
+      }
+      return -1;
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    /* Bucket Fill Inside Enclosed Region (Never spills across black outlines) */
+    function fillEnclosedRegion(regionId, hexColor) {
+      if (regionId <= 0) return;
+      const canvas = document.getElementById('studentColorLayer');
+      const ctx = canvas.getContext('2d');
+      const { width: w, height: h, regionMap } = state.coloring;
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const { r, g, b } = hexToRgb(hexColor);
+
+      for (let i = 0; i < w * h; i++) {
+        if (regionMap[i] === regionId) {
+          const p = i << 2;
+          data[p] = r;
+          data[p + 1] = g;
+          data[p + 2] = b;
+          data[p + 3] = 255;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+      state.coloring.fillsCount++;
+      updateColoringActivityScore();
+    }
+
+    /* Region-Masked Brush/Pencil/Eraser Dab (Strictly prevents color spilling out of selected region) */
+    function paintMaskedDab(cx, cy, radius, hexColor, isEraser, isSoftBrush, targetRegionId) {
+      const canvas = document.getElementById('studentColorLayer');
+      const ctx = canvas.getContext('2d');
+      const { width: w, height: h, regionMap } = state.coloring;
+
+      const minX = Math.max(0, Math.floor(cx - radius));
+      const maxX = Math.min(w - 1, Math.ceil(cx + radius));
+      const minY = Math.max(0, Math.floor(cy - radius));
+      const maxY = Math.min(h - 1, Math.ceil(cy + radius));
+      const boxW = maxX - minX + 1;
+      const boxH = maxY - minY + 1;
+      if (boxW <= 0 || boxH <= 0) return;
+
+      const imgData = ctx.getImageData(minX, minY, boxW, boxH);
+      const data = imgData.data;
+      const { r, g, b } = hexToRgb(hexColor);
+      const rSq = radius * radius;
+
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          const dx = px - cx;
+          const dy = py - cy;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > rSq) continue;
+
+          const mapIdx = py * w + px;
+          // Enforce region boundary clipping
+          if (targetRegionId > 0 && regionMap[mapIdx] !== targetRegionId) continue;
+
+          const localIdx = ((py - minY) * boxW + (px - minX)) << 2;
+          if (isEraser) {
+            data[localIdx + 3] = 0;
+          } else if (isSoftBrush) {
+            const falloff = 1 - Math.sqrt(distSq) / (radius + 0.5);
+            const alpha = Math.min(1, Math.max(0.22, falloff * 0.65));
+            const inv = 1 - alpha;
+            const prevA = data[localIdx + 3] / 255;
+            if (prevA === 0) {
+              data[localIdx] = r;
+              data[localIdx + 1] = g;
+              data[localIdx + 2] = b;
+              data[localIdx + 3] = Math.round(alpha * 255);
+            } else {
+              data[localIdx] = Math.round(r * alpha + data[localIdx] * inv);
+              data[localIdx + 1] = Math.round(g * alpha + data[localIdx + 1] * inv);
+              data[localIdx + 2] = Math.round(b * alpha + data[localIdx + 2] * inv);
+              data[localIdx + 3] = 255;
+            }
+          } else {
+            // Crisp Pencil
+            data[localIdx] = r;
+            data[localIdx + 1] = g;
+            data[localIdx + 2] = b;
+            data[localIdx + 3] = 255;
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, minX, minY);
+    }
+
+    function getToolRadius() {
+      const sizeMap = { small: 4, medium: 10, large: 20 };
+      const base = sizeMap[state.coloring.size] || 10;
+      return state.coloring.tool === 'brush' ? Math.round(base * 1.35) : base;
+    }
+
+    let lastPointerPt = null;
+
+    function handleColorPointerDown(e) {
+      e.preventDefault();
+      const pt = getCanvasCoords(e);
+      const regionId = findRegionAtPoint(pt.x, pt.y);
+      state.coloring.activeRegionId = regionId;
+
+      if (state.coloring.tool === 'fill') {
+        if (regionId > 0) {
+          fillEnclosedRegion(regionId, state.coloring.color);
+          pushColoringHistory();
+          rotateEncouragement();
+        }
+        return;
+      }
+
+      state.coloring.isDrawing = true;
+      lastPointerPt = pt;
+      const radius = getToolRadius();
+      const isEraser = state.coloring.tool === 'eraser';
+      const isBrush = state.coloring.tool === 'brush';
+
+      paintMaskedDab(pt.x, pt.y, radius, state.coloring.color, isEraser, isBrush, regionId);
+    }
+
+    function handleColorPointerMove(e) {
+      if (!state.coloring.isDrawing) return;
+      e.preventDefault();
+      const pt = getCanvasCoords(e);
+      const radius = getToolRadius();
+      const isEraser = state.coloring.tool === 'eraser';
+      const isBrush = state.coloring.tool === 'brush';
+      const regionId = state.coloring.activeRegionId;
+
+      if (lastPointerPt) {
+        const dist = Math.hypot(pt.x - lastPointerPt.x, pt.y - lastPointerPt.y);
+        const steps = Math.max(1, Math.ceil(dist / Math.max(1, radius * 0.35)));
+        for (let s = 1; s <= steps; s++) {
+          const ix = lastPointerPt.x + ((pt.x - lastPointerPt.x) * s) / steps;
+          const iy = lastPointerPt.y + ((pt.y - lastPointerPt.y) * s) / steps;
+          paintMaskedDab(ix, iy, radius, state.coloring.color, isEraser, isBrush, regionId);
+        }
+      }
+      lastPointerPt = pt;
+    }
+
+    function handleColorPointerUp() {
+      if (state.coloring.isDrawing) {
+        state.coloring.isDrawing = false;
+        lastPointerPt = null;
+        state.coloring.strokesCount++;
+        pushColoringHistory();
+        updateColoringActivityScore();
+      }
+    }
+
+    /* Undo / Redo History Snapshots */
+    function pushColoringHistory() {
+      const canvas = document.getElementById('studentColorLayer');
+      const snapshot = canvas.toDataURL('image/png');
+      state.coloring.undoStack.push(snapshot);
+      if (state.coloring.undoStack.length > 25) {
+        state.coloring.undoStack.shift();
+      }
+      state.coloring.redoStack = [];
+      updateUndoRedoButtons();
+    }
+
+    function restoreColoringSnapshot(dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.getElementById('studentColorLayer');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = dataUrl;
+    }
+
+    function undoColoring() {
+      if (state.coloring.undoStack.length <= 1) return;
+      const current = state.coloring.undoStack.pop();
+      state.coloring.redoStack.push(current);
+      const prev = state.coloring.undoStack[state.coloring.undoStack.length - 1];
+      restoreColoringSnapshot(prev);
+      updateUndoRedoButtons();
+    }
+
+    function redoColoring() {
+      if (state.coloring.redoStack.length === 0) return;
+      const next = state.coloring.redoStack.pop();
+      state.coloring.undoStack.push(next);
+      restoreColoringSnapshot(next);
+      updateUndoRedoButtons();
+    }
+
+    function updateUndoRedoButtons() {
+      document.getElementById('colorUndoBtn').disabled = state.coloring.undoStack.length <= 1;
+      document.getElementById('colorRedoBtn').disabled = state.coloring.redoStack.length === 0;
+    }
+
+    function clearStudentColorLayer() {
+      const canvas = document.getElementById('studentColorLayer');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pushColoringHistory();
+    }
+
+    function saveColoringProgress() {
+      try {
+        const canvas = document.getElementById('studentColorLayer');
+        localStorage.setItem('mr_rocha_coloring_save', canvas.toDataURL('image/png'));
+        showToast('Your coloring progress has been saved!', '💾');
+      } catch (err) {
+        showToast('Coloring progress preserved in session!', '💾');
+      }
+    }
+
+    /* Composite Layer 1 (Paper) + Layer 2 (Student Color) + Layer 3 (Protected Outline) into PNG */
+    function downloadColoringPNG() {
+      const { width: w, height: h } = state.coloring;
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = w;
+      exportCanvas.height = h;
+      const ctx = exportCanvas.getContext('2d');
+
+      ctx.drawImage(document.getElementById('paperBaseLayer'), 0, 0);
+      ctx.drawImage(document.getElementById('studentColorLayer'), 0, 0);
+      ctx.drawImage(document.getElementById('protectedOutlineLayer'), 0, 0);
+
+      const link = document.createElement('a');
+      link.download = 'Mr_Rocha_Math_Science_Coloring.png';
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+      showToast('Downloaded PNG coloring artwork!', '⬇️');
+    }
+
+    function updateColoringActivityScore() {
+      const actions = state.coloring.strokesCount + state.coloring.fillsCount;
+      if (actions >= 1) {
+        const pts = Math.min(10, Math.max(6, actions * 2));
+        state.scores[8].earned = pts;
+        state.scores[8].checked = true;
+        updateProgressBar();
+      }
+    }
+
+    /* ============================================================================
+       SUBMIT WORKSHEET, COLORFUL CHARTS, 8 TAILORED RECOMMENDATIONS & PRINT
+       ============================================================================ */
+    function submitWorksheet() {
+      const studentName = document.getElementById('studentNameInput').value.trim() || 'Student';
+      const dateVal = document.getElementById('worksheetDateInput').value || new Date().toLocaleDateString();
+
+      document.getElementById('reportStudentName').textContent = studentName;
+      document.getElementById('reportDate').textContent = dateVal;
+
+      let totalEarned = 0;
+      let totalMax = 0;
+      for (let i = 1; i <= 8; i++) {
+        totalEarned += state.scores[i].earned;
+        totalMax += state.scores[i].max;
+      }
+      const overallPct = Math.round((totalEarned / totalMax) * 100);
+
+      document.getElementById('overallScoreHeadline').textContent = `${overallPct}% (${totalEarned} / ${totalMax} pts)`;
+
+      let feedbackMsg = '';
+      if (overallPct >= 85) {
+        feedbackMsg = `Outstanding work, ${studentName}! You demonstrated strong command of fractions, decimals, percentages, and mathematical symbols in English.`;
+      } else if (overallPct >= 60) {
+        feedbackMsg = `Great effort, ${studentName}! You have a solid foundation in math vocabulary. Complete any remaining activities and review the recommendations below to reach 100%.`;
+      } else {
+        feedbackMsg = `Good start, ${studentName}! Remember you can complete and check all 8 activities anytime. Follow Mr. Rocha's 8 personalized recommendations below to boost your score.`;
+      }
+      document.getElementById('overallFeedbackText').textContent = feedbackMsg;
+
+      renderResultsCharts(overallPct);
+      renderHorizontalSkillBars();
+      renderEightRecommendations();
+
+      navigateSection(9);
+      showToast('Worksheet submitted! Viewing your colorful results report.', '🏆');
+    }
+
+    function renderResultsCharts(overallPct = 0) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#f1f5f9' : '#1e293b';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.2)' : 'rgba(100, 116, 139, 0.2)';
+
+      // 1. Donut Mastery Ring Chart
+      const donut = document.getElementById('overallDonutChart');
+      const dCtx = donut.getContext('2d');
+      dCtx.clearRect(0, 0, 150, 150);
+
+      const cx = 75, cy = 75, r = 56;
+      dCtx.lineWidth = 16;
+      dCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+      dCtx.beginPath();
+      dCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      dCtx.stroke();
+
+      const endAngle = -Math.PI / 2 + (Math.PI * 2 * overallPct) / 100;
+      dCtx.strokeStyle = '#fde047';
+      dCtx.lineCap = 'round';
+      dCtx.beginPath();
+      dCtx.arc(cx, cy, r, -Math.PI / 2, endAngle);
+      dCtx.stroke();
+
+      dCtx.fillStyle = '#ffffff';
+      dCtx.font = 'bold 26px Inter, sans-serif';
+      dCtx.textAlign = 'center';
+      dCtx.textBaseline = 'middle';
+      dCtx.fillText(`${overallPct}%`, cx, cy);
+
+      // 2. Colorful Vertical Bar Graph across all 8 Activities
+      const barCanvas = document.getElementById('activityBarChart');
+      const bCtx = barCanvas.getContext('2d');
+      const w = barCanvas.width;
+      const h = barCanvas.height;
+      bCtx.clearRect(0, 0, w, h);
+
+      const barColors = [
+        '#0ea5e9', '#6366f1', '#a855f7', '#f59e0b',
+        '#f43f5e', '#06b6d4', '#10b981', '#ec4899'
+      ];
+      const labels = ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Act 7', 'Act 8'];
+      const padLeft = 42, padBottom = 38, padTop = 22, padRight = 16;
+      const chartW = w - padLeft - padRight;
+      const chartH = h - padTop - padBottom;
+
+      // Grid lines (0%, 25%, 50%, 75%, 100%)
+      bCtx.font = 'bold 11px Inter, sans-serif';
+      bCtx.textAlign = 'right';
+      bCtx.textBaseline = 'middle';
+      for (let pct = 0; pct <= 100; pct += 25) {
+        const y = padTop + chartH - (pct / 100) * chartH;
+        bCtx.strokeStyle = gridColor;
+        bCtx.lineWidth = 1;
+        bCtx.beginPath();
+        bCtx.moveTo(padLeft, y);
+        bCtx.lineTo(w - padRight, y);
+        bCtx.stroke();
+
+        bCtx.fillStyle = textColor;
+        bCtx.fillText(`${pct}%`, padLeft - 6, y);
+      }
+
+      const slotW = chartW / 8;
+      const barW = slotW * 0.58;
+
+      for (let i = 0; i < 8; i++) {
+        const s = state.scores[i + 1];
+        const pct = s.max > 0 ? Math.round((s.earned / s.max) * 100) : 0;
+        const barH = Math.max(4, (pct / 100) * chartH);
+        const x = padLeft + i * slotW + (slotW - barW) / 2;
+        const y = padTop + chartH - barH;
+
+        bCtx.fillStyle = barColors[i];
+        bCtx.beginPath();
+        if (bCtx.roundRect) {
+          bCtx.roundRect(x, y, barW, barH, [8, 8, 0, 0]);
+        } else {
+          bCtx.rect(x, y, barW, barH);
+        }
+        bCtx.fill();
+
+        // Percentage label above bar
+        bCtx.fillStyle = textColor;
+        bCtx.textAlign = 'center';
+        bCtx.font = 'bold 11px Inter, sans-serif';
+        bCtx.fillText(`${pct}%`, x + barW / 2, y - 9);
+
+        // X-axis label
+        bCtx.fillText(labels[i], x + barW / 2, padTop + chartH + 18);
+      }
+    }
+
+    function renderHorizontalSkillBars() {
+      const container = document.getElementById('horizontalBarsContainer');
+      const items = [
+        { num: 1, title: '1. Video Comprehension Writing', color: 'from-sky-500 to-blue-600' },
+        { num: 2, title: '2. Science Story & Image Writing', color: 'from-indigo-500 to-violet-600' },
+        { num: 3, title: '3. CEFR A2 Dialogue Matching', color: 'from-purple-500 to-fuchsia-600' },
+        { num: 4, title: '4. Audio Math Dictation', color: 'from-amber-500 to-orange-600' },
+        { num: 5, title: '5. 32-Square Visual Puzzle', color: 'from-rose-500 to-pink-600' },
+        { num: 6, title: '6. Diego Reading & MCQ Quiz', color: 'from-cyan-500 to-teal-600' },
+        { num: 7, title: '7. Math Sentence Unscrambler', color: 'from-emerald-500 to-green-600' },
+        { num: 8, title: '8. Digital Math Coloring Lab', color: 'from-pink-500 to-rose-600' }
+      ];
+
+      container.innerHTML = items.map((item) => {
+        const s = state.scores[item.num];
+        const pct = Math.round((s.earned / s.max) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+              <span>${item.title}</span>
+              <span>${s.earned}/${s.max} pts (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${item.color}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Generate 8 Specific Tailored Recommendations Based on User Answers & Results */
+    function renderEightRecommendations() {
+      const container = document.getElementById('recommendationsGrid');
+      const s = state.scores;
+
+      const recs = [
+        {
+          icon: '🎬',
+          title: '1. Video Summary Writing (Activity 1)',
+          text: !s[1].checked
+            ? 'You have not checked Activity 1 yet. Watch Video 1 and write 3 complete sentences describing how fractions and decimals are pronounced.'
+            : s[1].earned >= 10
+              ? 'Great job summarizing Video 1! Keep practicing connecting math terms like "one half" and "equals" into full A2 sentences.'
+              : 'Expand your Activity 1 sentences by starting with "In the video..." and including specific math words such as fractions, decimals, or symbols.'
+        },
+        {
+          icon: '📖',
+          title: '2. Science Image Description (Activity 2)',
+          text: !s[2].checked
+            ? 'Complete Activity 2 by reading "Science Lab Measurements" and writing 3 clear sentences about Image 2.'
+            : s[2].earned >= 10
+              ? 'Excellent observation skills! You clearly connected the science beaker measurements (3/4 and 0.5 L) to Image 2.'
+              : 'When describing images in science class, practice using "There is / There are" plus quantity words like "three quarters" and "fifty percent".'
+        },
+        {
+          icon: '💬',
+          title: '3. Conversational Math Fluency (Activity 3)',
+          text: !s[3].checked
+            ? 'Try Activity 3 to practice a 16-line CEFR A2 conversation between Person A and Person B about math symbols.'
+            : s[3].earned >= 12
+              ? 'Strong dialogue comprehension! You matched Person A’s questions about decimals (2.75) and symbols (> and <) accurately.'
+              : 'Review question-and-answer clues in Activity 3: match questions about "0.5" with "zero point five" and "÷" with "divided by".'
+        },
+        {
+          icon: '🎧',
+          title: '4. Listening & Spelling Accuracy (Activity 4)',
+          text: !s[4].checked
+            ? 'Listen to Audio 1–8 in Activity 4 and write out the full English number words (e.g., "Three quarters of twenty is fifteen.").'
+            : s[4].earned >= 12
+              ? 'Superb listening precision! Your spelling of compound number words like "twenty-five" and "divided by" is very strong.'
+              : 'Replay Audio 1–8 and pay close attention to hyphenated numbers ("twenty-five") and verb endings ("equals" vs. "is equal to").'
+        },
+        {
+          icon: '🧩',
+          title: '5. Visual Spatial Pattern Recognition (Activity 5)',
+          text: !s[5].checked
+            ? 'Challenge yourself with the 32-square puzzle in Activity 5 using the target Image 5 preview as a visual guide.'
+            : s[5].earned >= 8
+              ? 'Sharp spatial reasoning! Matching all 32 squares shows strong attention to visual details and edges.'
+              : 'When solving grid puzzles, start by placing the four outer corners and border squares first, then match the text lines inside.'
+        },
+        {
+          icon: '📝',
+          title: '6. Reading Comprehension: Diego’s Lesson (Activity 6)',
+          text: !s[6].checked
+            ? 'Read "Diego Learns Math in English" in Activity 6 and answer the 6 multiple-choice questions.'
+            : s[6].earned >= 10
+              ? 'Fantastic reading comprehension! You accurately identified that 3/4 is "three quarters", 0.5 equals 1/2, and > means "greater than".'
+              : 'Re-read paragraphs 2–5 of Diego’s story to reinforce key conversions: 1/2 = 0.5, 50% of 20 = 10, and > means "greater than".'
+        },
+        {
+          icon: '🔤',
+          title: '7. English Math Word Order (Activity 7)',
+          text: !s[7].checked
+            ? 'Practice building all 10 math sentences in Activity 7 using the audio pronunciation buttons.'
+            : s[7].earned >= 10
+              ? 'Excellent syntax! You ordered subjects, math operators ("multiplied by", "divided by"), and results accurately.'
+              : 'Use the "Listen to Sentence" button in Activity 7 before dragging words—listen for where "is equal to" or "equals" goes in the middle.'
+        },
+        {
+          icon: '🎨',
+          title: '8. Creative Visual Math Learning (Activity 8)',
+          text: (state.coloring.strokesCount + state.coloring.fillsCount) > 0
+            ? 'Wonderful creativity in the Coloring Studio! Download your finished PNG artwork to share with Mr. Rocha.'
+            : 'Visit Activity 8 (Coloring Lab) to color Image 7 using the 10-color palette and protected outlines—visual art helps reinforce math concepts!'
+        }
+      ];
+
+      container.innerHTML = recs.map((r) => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 shadow-sm">
+          <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm mb-1">
+            <span class="text-lg">${r.icon}</span>
+            <span>${r.title}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function printWorksheetResults() {
+      // Ensure Results section is active and scrolled to top before printing
+      if (state.currentSection !== 9) {
+        submitWorksheet();
+      }
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    /* ============================================================================
+       BOOTSTRAP ALL WORKSHEET MODULES ON LOAD
+       ============================================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      initDateInput();
+      initThemeToggle();
+      initActivity3();
+      initActivity4();
+      initActivity5();
+      initActivity6();
+      initActivity7();
+      initActivity8ColoringBook();
+      updateProgressBar();
+    });
+  </script>
+</body>
+</html>
